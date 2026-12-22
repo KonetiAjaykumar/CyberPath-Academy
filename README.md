@@ -1,6 +1,6 @@
 # CyberPath Academy v2
 
-A static, mobile-friendly independent cybersecurity learning platform. It replaces the original browser-local fake accounts with a real Firebase Authentication and Cloud Firestore integration, plus honest guest study mode. The design retains CyberPath's dark cyan/green visual identity. It does not implement live attacks, port scans, a fabricated mentor, fake student numbers, or unverified certification.
+A static, mobile-friendly independent cybersecurity learning platform. It replaces the original browser-local fake accounts with a real Firebase Authentication and Cloud Firestore integration, with verified sign-in required for lessons, labs and practice tools. The design retains CyberPath's professional light and dark themes. It does not implement live attacks, port scans, a fabricated mentor, fake student numbers, or unverified certification.
 
 ## What is included
 
@@ -11,7 +11,7 @@ A static, mobile-friendly independent cybersecurity learning platform. It replac
 - Interview toolkit: 24 role-specific interview prompts with revealable talking points, self-rating, and local résumé outline, project README, and application tracker downloads.
 - Browser workbench: IPv4 subnet calculator, a simplified local LAN simulator, in-memory Linux command trainer and searchable beginner glossary. All run locally with no network scans or shell execution.
 - Dedicated Labs tab: 12 interactive browser cases with answer checks and 57 linked guided lessons for Packet Tracer, Linux, SOC and web security. Evidence is synthetic and no commands or network scans execute in the browser. Reproduce exercises in your own lab tools.
-- Quiz feedback, self-checks, path progress, guest learning, personal completion and practice XP
+- Quiz feedback, self-checks, path progress, account-based learning, personal completion and practice XP
 - Email/password registration, sign-in, verification and reset with Firebase, plus Google sign-in via Firebase Auth; no passwords are saved by this app
 - Firestore stores validated completion records per verified user; rules permit each account to read/write only its own records
 - No public forum/leaderboard/certification or admin panel until a verified, moderated backend and appropriate rules are implemented
@@ -24,7 +24,7 @@ Open a terminal in this folder and run:
 python -m http.server 8000
 ```
 
-Visit http://localhost:8000. Do **not** double-click index.html: the site uses JavaScript modules and loads curriculum JSON over HTTP. The unconfigured site intentionally starts as a fully usable guest-only site.
+Visit http://localhost:8000. Do **not** double-click index.html: the site uses JavaScript modules and loads curriculum JSON over HTTP. Without Firebase configuration, the public home and course catalog remain available but protected learning views stay locked.
 
 ## Connected Firebase project (setup completed)
 
@@ -37,8 +37,8 @@ The following steps document how to reproduce or migrate the setup.
 3. Replace `export const firebaseConfig = null;` in `firebase-config.js` with that object. Never add a service-account key, OAuth client secret, private key or personal password.
 4. Authentication → Sign-in method: enable Email/Password. Optionally enable Google and configure the support email. Use a strong password policy (at least eight characters) and email enumeration protection. Authentication → Settings → Authorized domains: add your actual GitHub Pages host (for this site, `konetiajaykumar.github.io`) if not already authorized. Add localhost for local development if needed.
 5. Firestore Database → Create database in **production mode**. Choose a suitable region. In Firestore Rules, publish the provided `firestore.rules` **to this project only**, not to a different app's database. Never use unrestricted test mode. All unmatched collections are denied by default.
-6. Publish an accurate privacy policy with your contact details, account data deletion process, data location/retention and learner age/consent guidance before opening signups. If serving children, obtain appropriate privacy/legal guidance. Guest mode requires no personal account.
-7. Test registration, verification email, login, logout, password reset, Google popup and progress syncing on two browsers. Test separate accounts cannot read or modify each other's data. Keep the unconfigured guest-only version until these checks pass.
+6. Publish an accurate privacy policy with your contact details, account data deletion process, data location/retention and learner age/consent guidance before opening signups. If serving children, obtain appropriate privacy/legal guidance. The public homepage and catalog need no personal account.
+7. Test registration, verification email, login, logout, password reset, Google popup and progress syncing on two browsers. Test separate accounts cannot read or modify each other's data. Keep protected views locked if account services are unavailable.
 8. Review Firebase free quota and current terms. This app has no billing mechanism. If the service reaches a quota, handle the problem rather than enabling billing silently.
 
 Official references:
@@ -47,7 +47,7 @@ Official references:
 - https://firebase.google.com/docs/auth/web/google-signin
 - https://firebase.google.com/docs/firestore/security/rules-conditions
 
-**Important:** The actual public Firebase web configuration is included. Firebase Authentication and Firestore are configured; confirm real end-to-end registration, verification, Google popup and sync on the live website before announcing them as tested. Guest progress is not automatically merged into an account and stays on the same browser. The UI does not display sensitive private records or simulate a signed-in identity.
+**Important:** The actual public Firebase web configuration is included. Firebase Authentication and Firestore are configured; confirm real end-to-end registration, verification, Google popup and sync on the live website before announcing them as tested. Previously saved guest progress is not automatically merged into an account. The login requirement is an interface gate; this public static site still publishes curriculum and source assets. Server-side content confidentiality would require hosting content behind authenticated access rules. The UI does not display sensitive private records or simulate a signed-in identity.
 
 ## Deploy to existing GitHub Pages
 
