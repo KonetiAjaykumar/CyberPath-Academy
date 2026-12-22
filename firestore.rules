@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+    }
+    match /users/{uid}/progress/{lesson} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && lesson.matches('^[a-z0-9-]{1,60}$')
+        && request.resource.data.keys().hasOnly(['done','updatedAt'])
+        && request.resource.data.done == true
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

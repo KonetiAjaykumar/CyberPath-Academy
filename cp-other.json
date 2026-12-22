@@ -1,0 +1,1228 @@
+[
+  {
+    "id": "computer",
+    "name": "Computer fundamentals",
+    "description": "Start at zero: hardware, files, operating systems and virtual labs.",
+    "lessons": [
+      {
+        "id": "pc-01",
+        "title": "Computers and information",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A computer is a clever helper: it takes a question, thinks, remembers and gives an answer."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Input → processing → output; CPU executes instructions; RAM is working memory; disk is long-term storage."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Open Task Manager or System Monitor. Find CPU, RAM, disk and network usage.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Name which resource increases when opening a new app."
+          }
+        ],
+        "quiz": {
+          "question": "Which component holds temporary working data?",
+          "options": [
+            "RAM",
+            "Monitor",
+            "Keyboard"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "pc-02",
+        "title": "Operating systems",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "The operating system is the school principal who organizes all the classrooms."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Windows, Linux and macOS manage resources, files, permissions and applications. A kernel manages low-level resources."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Identify your operating system and version in Settings or System Information.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Distinguish an OS from an application."
+          }
+        ],
+        "quiz": {
+          "question": "Which is an operating system?",
+          "options": [
+            "Firefox",
+            "Ubuntu",
+            "Spreadsheet"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "pc-03",
+        "title": "Files and folders",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A folder is a school bag; files are notebooks inside it."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Absolute paths begin at a root; relative paths depend on the current folder. Extensions are hints, not guarantees of file contents."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Create a practice folder. Add a text file and a subfolder. Copy, rename and delete the copy.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Find the original and its full path."
+          }
+        ],
+        "quiz": {
+          "question": "What does a file path identify?",
+          "options": [
+            "A network cable",
+            "A file or folder location",
+            "A CPU speed"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "pc-04",
+        "title": "Binary, bytes and storage",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A bit is one light switch: on or off. Eight switches make one byte."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Binary is base 2; hexadecimal is base 16. 1010 is decimal 10. 1 KiB = 1024 bytes."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Convert 00001010 and 00001111 to decimal. Convert 255 to binary.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "10, 15 and 11111111."
+          }
+        ],
+        "quiz": {
+          "question": "How many bits in a byte?",
+          "options": [
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "pc-05",
+        "title": "Internet and web browsers",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "The Internet is a network of roads; the Web is a service that uses those roads."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "A browser requests web resources using HTTP or HTTPS. DNS usually resolves the name first. HTTPS protects data in transit."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Visit a website you own or a public documentation page. Look at its URL and HTTPS icon.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Explain the difference between Internet, browser and website."
+          }
+        ],
+        "quiz": {
+          "question": "What does a browser display?",
+          "options": [
+            "Web resources",
+            "Only router tables",
+            "Only RAM"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "pc-06",
+        "title": "Using virtual machines safely",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A VM is like a practice classroom inside your computer."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "A hypervisor runs an isolated guest OS. A snapshot enables recovery. NAT networking shares the host connection; host-only isolates the lab."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Install a supported Ubuntu VM using official instructions. Use NAT or host-only networking for training. Take a clean snapshot.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Boot the guest and confirm you can restore your lab snapshot."
+          }
+        ],
+        "quiz": {
+          "question": "What helps you return a VM to an earlier state?",
+          "options": [
+            "A screenshot",
+            "A snapshot",
+            "A web bookmark"
+          ],
+          "answer": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "linux",
+    "name": "Linux practice",
+    "description": "Learn the terminal on a private Ubuntu VM.",
+    "lessons": [
+      {
+        "id": "ln-01",
+        "title": "First Linux terminal",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "The terminal is a conversation with the computer using typed instructions."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "A shell interprets commands; pwd gives working directory, ls lists files, cd changes folder."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "pwd\nls -la\nmkdir -p ~/cyberpath-lab\ncd ~/cyberpath-lab\npwd",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Verify the new folder path."
+          }
+        ],
+        "quiz": {
+          "question": "Which command prints your working directory?",
+          "options": [
+            "ls",
+            "pwd",
+            "mkdir"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "ln-02",
+        "title": "Files and directories",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Think of mkdir as making a new folder and cp as photocopying a notebook."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "touch creates a file, cp copies, mv moves or renames. rm deletes; avoid risky recursive deletion."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "cd ~/cyberpath-lab\nprintf \"hello\\n\" > notes.txt\ncp notes.txt copy.txt\nmv copy.txt renamed.txt\nls -l\ncat notes.txt",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Both notes.txt and renamed.txt exist."
+          }
+        ],
+        "quiz": {
+          "question": "Which command renames a file?",
+          "options": [
+            "mv",
+            "pwd",
+            "whoami"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-03",
+        "title": "Read and search text",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Search a log like looking for a word in a notebook."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "cat shows file contents; less pages through text; grep selects matching lines; head and tail show ends."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "cd ~/cyberpath-lab\nprintf \"INFO start\\nERROR disk\\nINFO stop\\n\" > sample.log\ngrep ERROR sample.log\nhead -n 1 sample.log\ntail -n 1 sample.log",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "The ERROR line is returned; first and last lines are INFO."
+          }
+        ],
+        "quiz": {
+          "question": "Which command finds lines matching a word?",
+          "options": [
+            "grep",
+            "chmod",
+            "mkdir"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-04",
+        "title": "Users, groups and permissions",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A key decides who can open a diary."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "r=4, w=2, x=1. The owner, group and others have independent permissions. Do not give all users write access."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "cd ~/cyberpath-lab\nwhoami\nid\nchmod 600 notes.txt\nls -l notes.txt",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "The owner can read/write; group and others cannot."
+          }
+        ],
+        "quiz": {
+          "question": "What does chmod 600 grant the owner?",
+          "options": [
+            "Read and write",
+            "Execute only",
+            "No access"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-05",
+        "title": "Processes and resources",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A process is a task the computer is doing right now."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "ps lists processes; top provides a live view. free shows memory and df disk usage."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "ps -ef | head\nfree -h\ndf -h\ntop -b -n 1 | head -15",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Recognize PID, CPU and RAM columns."
+          }
+        ],
+        "quiz": {
+          "question": "What does PID identify?",
+          "options": [
+            "A process",
+            "An IP network",
+            "A disk format"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-06",
+        "title": "Packages and updates",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Packages are ready-made boxes of software."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "On Debian/Ubuntu, apt manages software. Update refreshes the package index and upgrade installs updates; follow your lab policy."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "apt list --installed | head\napt show curl | head",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Identify a package version."
+          }
+        ],
+        "quiz": {
+          "question": "What is a package manager used for?",
+          "options": [
+            "Managing software",
+            "Assigning VLANs",
+            "Encrypting email"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-07",
+        "title": "Linux networking",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A device has a local address and needs a doorway to other networks."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "ip addr shows interface addresses; ip route shows paths; ss lists sockets; DNS resolves names."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "ip addr\nip route\nss -tuln\nping -c 2 127.0.0.1",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "The loopback ping should reply. Interpret interfaces and default route in your own VM."
+          }
+        ],
+        "quiz": {
+          "question": "What does ip route show?",
+          "options": [
+            "Running programs",
+            "Routing table",
+            "File permissions"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "ln-08",
+        "title": "Logs and system services",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A log is the computer’s diary."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "journalctl reads systemd logs; systemctl checks services. Logs show timestamps, sources and events."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "systemctl --failed\njournalctl -n 20 --no-pager",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Identify any failed services. Some minimal containers do not use systemd."
+          }
+        ],
+        "quiz": {
+          "question": "Where would you look for a failed service message?",
+          "options": [
+            "A system log",
+            "A wallpaper",
+            "A file extension"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "ln-09",
+        "title": "Pipes and filters",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A pipe passes the output of one worker to another."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "| sends standard output to a command; > replaces a file; >> appends. Use a safe working directory."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "cd ~/cyberpath-lab\ncat sample.log | grep INFO\ngrep INFO sample.log | wc -l",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Two INFO lines counted."
+          }
+        ],
+        "quiz": {
+          "question": "What does the pipe symbol do?",
+          "options": [
+            "Deletes files",
+            "Connects command output to another command",
+            "Starts a VM"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "ln-10",
+        "title": "Shell script basics",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A script is a written checklist the computer follows."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Variables and commands automate repeated tasks. Quote variables and avoid putting secrets in scripts."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "cd ~/cyberpath-lab\nprintf '#!/bin/sh\\necho \"Lab check\"\\npwd\\n' > check.sh\nchmod 700 check.sh\n./check.sh",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Script prints the lab heading and path."
+          }
+        ],
+        "quiz": {
+          "question": "Why use a script?",
+          "options": [
+            "To automate repeated tasks",
+            "To replace system memory",
+            "To set a wireless password"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "name": "Cybersecurity foundations",
+    "description": "Risk, privacy, authentication and defense.",
+    "lessons": [
+      {
+        "id": "sec-01",
+        "title": "CIA triad",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A diary should stay private, correct and available to its owner."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Confidentiality limits disclosure, integrity protects correctness, availability ensures reliable access."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "For a fictional hospital, name one failure of each property.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Disclosure, altered records and unavailable records."
+          }
+        ],
+        "quiz": {
+          "question": "A service outage primarily affects which property?",
+          "options": [
+            "Confidentiality",
+            "Availability",
+            "Integrity"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "sec-02",
+        "title": "Threats, vulnerabilities and risk",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A broken lock is a weakness; a thief is a threat; the chance of loss is risk."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "A vulnerability is a weakness, threat is a possible cause of harm, risk considers likelihood and impact."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Create a risk table for an outdated test VM. List asset, weakness, impact and mitigation.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Distinguish patching from monitoring."
+          }
+        ],
+        "quiz": {
+          "question": "Which is a vulnerability?",
+          "options": [
+            "Unpatched software",
+            "A security patch",
+            "A firewall rule"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "sec-03",
+        "title": "Passwords and MFA",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A password is a key. MFA asks for a second independent proof."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Use unique passwords and a manager. Prefer phishing-resistant authenticators when available."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Review your own account security settings without entering passwords in notes.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Identify two distinct authentication factors."
+          }
+        ],
+        "quiz": {
+          "question": "Which is an MFA example?",
+          "options": [
+            "Two passwords",
+            "Password plus an authenticator",
+            "Two usernames"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "sec-04",
+        "title": "Encryption, hashes and backups",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Encryption locks a message; a hash is like a fingerprint of its contents."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Encryption is reversible with an appropriate key. Hashes summarize data; use salted password hashing for stored passwords. Backups support availability."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "In your own Linux lab: printf hello > message.txt; sha256sum message.txt; edit the file; run it again.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Hash changes after editing."
+          }
+        ],
+        "quiz": {
+          "question": "Which is intended to protect data confidentiality?",
+          "options": [
+            "Encryption",
+            "File size",
+            "Plain hashing"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "sec-05",
+        "title": "Phishing recognition",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A fake message may pretend to be your teacher to get your secret."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Look for unusual sender domains, urgent requests, unexpected attachments and link mismatches. Verify through a separate known channel."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Review a fictional email asking you to confirm a password immediately. List four warning signs and an escalation path.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Do not click or send credentials. Report with screenshots and metadata."
+          }
+        ],
+        "quiz": {
+          "question": "What is the safest response to a suspicious password request?",
+          "options": [
+            "Reply with password",
+            "Verify via a trusted separate channel",
+            "Forward to all contacts"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "sec-06",
+        "title": "Defense in depth",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A school has gates, locked rooms and guards. No single lock is enough."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Layer authentication, least privilege, updates, segmentation, logging and recovery."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Draw a defense diagram for a small school network.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Include separate student and staff segments, backup and monitoring."
+          }
+        ],
+        "quiz": {
+          "question": "Why use multiple layers?",
+          "options": [
+            "One control may fail",
+            "They remove need for backups",
+            "They guarantee zero risk"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "web",
+    "name": "Web security",
+    "description": "Understand how systems are protected and how to review your own app.",
+    "lessons": [
+      {
+        "id": "web-01",
+        "title": "HTTP, HTTPS and status codes",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A browser asks for a page; the server sends a reply and a status."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "HTTP methods describe actions; 2xx success, 3xx redirection, 4xx client error, 5xx server error. HTTPS uses TLS."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Inspect a response in browser DevTools for a website you own or a local page.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Identify status, method and content type."
+          }
+        ],
+        "quiz": {
+          "question": "What does a 404 usually mean?",
+          "options": [
+            "Not found",
+            "Success",
+            "TLS encryption"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "web-02",
+        "title": "Sessions and access control",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A session is a temporary hall pass; access control decides which classroom you can enter."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Use secure cookies and server-side authorization on every protected operation. Never trust client role fields."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Draw a login and profile request flow in a fictional app.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Identify which check must be on the server."
+          }
+        ],
+        "quiz": {
+          "question": "Where must final authorization be enforced?",
+          "options": [
+            "Browser CSS",
+            "Server/database rules",
+            "A hidden button"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "web-03",
+        "title": "Injection prevention",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "User input is data, not an instruction to the database or browser."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Parameterized SQL prevents data being interpreted as SQL. Use safe DOM text rendering and contextual output encoding. Keep training examples isolated."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Compare a pseudocode query built by string concatenation with a parameterized query. Identify where user data belongs.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Use the parameterized query; render untrusted text as text, not HTML."
+          }
+        ],
+        "quiz": {
+          "question": "Which technique prevents SQL injection?",
+          "options": [
+            "Parameterized queries",
+            "Changing text color",
+            "A larger logo"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "web-04",
+        "title": "Security headers and browser safety",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A browser can follow rules that limit how a page behaves."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "CSP restricts resource execution; HSTS instructs supporting browsers to use HTTPS; HttpOnly limits script access to cookies."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Use DevTools on your own site to review response headers. Document missing protections and how to test them in staging.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Explain the purpose of each header without claiming it guarantees safety."
+          }
+        ],
+        "quiz": {
+          "question": "Which header can restrict script origins?",
+          "options": [
+            "Content-Security-Policy",
+            "Content-Length",
+            "Date"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "soc",
+    "name": "SOC & blue team",
+    "description": "Investigate safe fictional logs, triage and write incident tickets.",
+    "lessons": [
+      {
+        "id": "soc-01",
+        "title": "What a SOC does",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A security operations center is a team of guards watching digital buildings."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "SOC analysts collect alerts, triage evidence, investigate impact, escalate and document response."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Read the sample event below: 09:10 workstation W01 login failed; 09:12 login succeeded. Record source/time/what is unknown.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "One failed login alone is not proof of an attack."
+          }
+        ],
+        "quiz": {
+          "question": "What should you do first when an alert appears?",
+          "options": [
+            "Validate evidence",
+            "Delete logs",
+            "Announce a breach"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-02",
+        "title": "Read network events",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A network log is a delivery receipt: who sent what, where and when."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Common fields: source/destination IP, ports, protocol, outcome and timestamp. Private address ranges do not imply safety."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Example: 10:05 src=192.168.1.10 dst=192.168.1.1 proto=TCP port=443 action=allow. Label each field.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Source client .10, destination .1, TCP destination 443 and allow. Not proof of malicious activity."
+          }
+        ],
+        "quiz": {
+          "question": "Which field indicates the decision?",
+          "options": [
+            "action",
+            "source",
+            "port"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-03",
+        "title": "Alert triage",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A smoke alarm can be smoke from cooking or a real fire."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "A true positive matches real suspicious activity; false positive wrongly flags benign activity. False negative misses an event."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Review fictional alert: 20 failed logins from known test account during approved maintenance. Check change ticket, times and owner.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Classify only after verifying evidence."
+          }
+        ],
+        "quiz": {
+          "question": "A benign event wrongly flagged is a…",
+          "options": [
+            "False positive",
+            "True negative",
+            "True positive"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-04",
+        "title": "Incident response",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "When something goes wrong, stop harm, understand it, fix it and learn."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Prepare, detect/analyze, contain, eradicate/recover and improve. Preserve evidence and follow runbooks; avoid unapproved destructive actions."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Scenario: user reports suspected phishing. Draft a ticket with timeline, indicators, affected device, escalation and safe next steps.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Containment only under your incident policy; record evidence."
+          }
+        ],
+        "quiz": {
+          "question": "What should be preserved?",
+          "options": [
+            "Relevant logs and timestamps",
+            "Only a screenshot of wallpaper",
+            "Passwords in the ticket"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-05",
+        "title": "SIEM and log correlation",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A SIEM combines diaries from many rooms into one place."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Collect and normalize event sources, correlate activity, create detections; validate alert quality."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Fictional events: 11:00 identity login, 11:02 endpoint process alert, 11:03 outbound connection. Put them into a timeline.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Correlate by host, user and time; mark unknowns."
+          }
+        ],
+        "quiz": {
+          "question": "What is a main SIEM purpose?",
+          "options": [
+            "Collect and analyze security events",
+            "Replace all firewalls",
+            "Create passwords"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-06",
+        "title": "Vulnerability management",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Find weak doors, decide what matters and fix them."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Inventory assets, identify weaknesses, prioritize by exposure/impact, remediate, validate and report. CVSS is severity, not full business risk."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Fictional asset A internet-facing critical server vs asset B isolated lab; both have same severity. Explain prioritization.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Assess exploitation likelihood, exposure, business importance and controls."
+          }
+        ],
+        "quiz": {
+          "question": "Why prioritize beyond CVSS?",
+          "options": [
+            "Risk depends on context",
+            "CVSS is a password",
+            "All systems have equal impact"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "soc-07",
+        "title": "Packet analysis: safe sample",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Packets are envelopes; packet headers show delivery details."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Wireshark can inspect authorized captures. DNS, TCP and TLS can be recognized from protocol fields; encrypted application data is not plain text."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Review fictional summary: DNS query example.test, DNS answer 192.0.2.10, TCP SYN → SYN/ACK → ACK, TLS handshake. Order each event.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "DNS resolution, TCP connection, TLS negotiation."
+          }
+        ],
+        "quiz": {
+          "question": "Which handshake establishes a TCP connection?",
+          "options": [
+            "SYN, SYN/ACK, ACK",
+            "Discover, Offer, Request",
+            "GET, POST, HEAD"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "career",
+    "name": "Interview & job readiness",
+    "description": "Build a portfolio and prepare for fresher roles.",
+    "lessons": [
+      {
+        "id": "job-01",
+        "title": "NOC troubleshooting workflow",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Fix the simplest thing first, like checking whether a lamp is plugged in."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Check link, IP settings, gateway, DNS and application; make one change at a time and document."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "In your Packet Tracer lab, disconnect one cable. Record symptoms and restore it.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Show before/after ping and interface state."
+          }
+        ],
+        "quiz": {
+          "question": "If IP works but names fail, check…",
+          "options": [
+            "DNS",
+            "Keyboard",
+            "Monitor"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "job-02",
+        "title": "Networking interview practice",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Explain concepts using examples, not just memorized definitions."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Interview topics: OSI, subnetting, switching, routing, VLANs, DNS, DHCP, troubleshooting."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Answer aloud: router vs switch; TCP vs UDP; why VLAN; what is /26; DNS vs DHCP.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Router routes between IP networks; switch forwards frames; /26 has 62 normal usable IPv4 addresses."
+          }
+        ],
+        "quiz": {
+          "question": "What is DHCP used for?",
+          "options": [
+            "IP configuration",
+            "Encrypting HTTP",
+            "Routing internet BGP only"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "job-03",
+        "title": "Linux and SOC interview practice",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "Show how you solve a problem and what evidence you use."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Explain permissions, logs, processes, CIA, phishing and true/false positives."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Practice: What does chmod 600 mean? What is SIEM? How would you triage a failed-login alert?",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Owner read/write; SIEM collects/correlates events; validate scope and evidence."
+          }
+        ],
+        "quiz": {
+          "question": "A false positive is…",
+          "options": [
+            "Correct detection",
+            "Benign activity flagged as suspicious",
+            "Missed attack"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "job-04",
+        "title": "Build a fresher portfolio",
+        "sections": [
+          {
+            "heading": "Explain it simply",
+            "body": "A small working project proves practice better than a long list of buzzwords."
+          },
+          {
+            "heading": "Engineer notes",
+            "body": "Create network diagram, sanitized config, troubleshooting ticket and screenshots; never upload secrets."
+          },
+          {
+            "heading": "Practice in your own lab",
+            "body": "Complete networking capstone and one SOC case. Write a one-page summary of problem, design, result and limitations.",
+            "code": true
+          },
+          {
+            "heading": "Check your work",
+            "body": "Save .pkt, topology and evidence. Be honest that labs are simulated."
+          }
+        ],
+        "quiz": {
+          "question": "What should not appear in a public portfolio?",
+          "options": [
+            "A diagram",
+            "A verification result",
+            "A real password"
+          ],
+          "answer": 2
+        }
+      }
+    ]
+  }
+]
