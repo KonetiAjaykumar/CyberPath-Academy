@@ -4,9 +4,10 @@ A static, mobile-friendly independent cybersecurity learning platform. It replac
 
 ## What is included
 
-- 8 paths, 73 lessons/practice guides
+- 9 paths, 85 lessons/practice guides (including 12 interactive labs)
 - 33 networking chapters, 36 original diagrams (including 3 annotated Packet Tracer interface guides), CLI configuration and verification steps
 - Computer fundamentals, Linux exercises for your own VM, cybersecurity fundamentals, web defense, SOC sample-log and incident exercises, networking/NOC interview prep and career practice
+- Dedicated Labs tab: 12 interactive browser cases with answer checks and 57 linked guided lessons for Packet Tracer, Linux, SOC and web security. Evidence is synthetic and no commands or network scans execute in the browser. Reproduce exercises in your own lab tools.
 - Quiz feedback, self-checks, path progress, guest learning, personal completion and practice XP
 - Email/password registration, sign-in, verification and reset with Firebase, plus Google sign-in via Firebase Auth; no passwords are saved by this app
 - Firestore stores validated completion records per verified user; rules permit each account to read/write only its own records
