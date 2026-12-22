@@ -4,9 +4,12 @@ A static, mobile-friendly independent cybersecurity learning platform. It replac
 
 ## What is included
 
-- 9 paths, 85 lessons/practice guides (including 12 interactive labs)
-- 33 networking chapters, 36 original diagrams (including 3 annotated Packet Tracer interface guides), CLI configuration and verification steps
+- 12 paths, 117 lessons/practice guides (including 12 interactive labs and 4 portfolio capstones)
+- 33 networking chapters, 42 original diagrams (including 3 annotated Packet Tracer interface guides), CLI configuration and verification steps
 - Computer fundamentals, Linux exercises for your own VM, cybersecurity fundamentals, web defense, SOC sample-log and incident exercises, networking/NOC interview prep and career practice
+- Four role-based beginner-to-career roadmaps: IT support/help desk, network/NOC, SOC L1, systems/operations. Includes 28 new Windows, computer support, system operation and job-readiness lessons plus four portfolio capstones. Roadmaps track activities and list next steps. No placement or certification is promised.
+- Interview toolkit: 24 role-specific interview prompts with revealable talking points, self-rating, and local résumé outline, project README, and application tracker downloads.
+- Browser workbench: IPv4 subnet calculator, a simplified local LAN simulator, in-memory Linux command trainer and searchable beginner glossary. All run locally with no network scans or shell execution.
 - Dedicated Labs tab: 12 interactive browser cases with answer checks and 57 linked guided lessons for Packet Tracer, Linux, SOC and web security. Evidence is synthetic and no commands or network scans execute in the browser. Reproduce exercises in your own lab tools.
 - Quiz feedback, self-checks, path progress, guest learning, personal completion and practice XP
 - Email/password registration, sign-in, verification and reset with Firebase, plus Google sign-in via Firebase Auth; no passwords are saved by this app
