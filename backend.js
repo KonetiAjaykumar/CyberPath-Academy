@@ -12,7 +12,7 @@ export async function initialize(onUser){
  return api.onAuthStateChanged(auth,onUser);
 }
 export async function signIn(email,password){return api.signInWithEmailAndPassword(auth,email,password)}
-export async function register(email,password){const result=await api.createUserWithEmailAndPassword(auth,email,password);try{await api.sendEmailVerification(result.user)}catch(err){console.warn('Verification email not sent',err.code)}return result}
+export async function register(email,password){const result=await api.createUserWithEmailAndPassword(auth,email,password);try{await api.sendEmailVerification(result.user);return {user:result.user,verificationSent:true}}catch(err){return {user:result.user,verificationSent:false}}}
 export async function reset(email){return api.sendPasswordResetEmail(auth,email)}
 export async function google(){return api.signInWithPopup(auth,new api.GoogleAuthProvider())}
 export async function logout(){return api.signOut(auth)}
@@ -20,3 +20,7 @@ export async function verified(){const user=auth?.currentUser;if(!user)return nu
 export async function resend(){return api.sendEmailVerification(auth.currentUser)}
 export async function loadProgress(uid){const docs=await api.getDocs(api.collection(db,'users',uid,'progress'));return new Set(docs.docs.filter(d=>d.data().done===true).map(d=>d.id))}
 export async function setDone(uid,id,done){const ref=api.doc(db,'users',uid,'progress',id);if(done){await api.setDoc(ref,{done:true,updatedAt:api.serverTimestamp()});}else{await api.deleteDoc(ref)}}
+
+
+// Read the Firebase-verified current session's sign-in provider, not linked providerData.
+export async function signInProvider(user){if(!user)return '';const result=await api.getIdTokenResult(user);return result.claims?.firebase?.sign_in_provider||''}
