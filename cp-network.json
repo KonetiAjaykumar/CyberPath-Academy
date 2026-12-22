@@ -1,0 +1,1310 @@
+{
+  "guides": [
+    {
+      "id": "guide-1",
+      "title": "Find devices and connections",
+      "sections": [
+        {
+          "heading": "Find devices and connections",
+          "body": "Illustrated interface, not a screenshot; menu appearance varies by version.",
+          "image": "cp-guide-1.png"
+        }
+      ]
+    },
+    {
+      "id": "guide-2",
+      "title": "Set a PC's IPv4 address",
+      "sections": [
+        {
+          "heading": "Set a PC's IPv4 address",
+          "body": "Illustrated interface, not a screenshot; menu appearance varies by version.",
+          "image": "cp-guide-2.png"
+        }
+      ]
+    },
+    {
+      "id": "guide-3",
+      "title": "Open the Cisco CLI",
+      "sections": [
+        {
+          "heading": "Open the Cisco CLI",
+          "body": "Illustrated interface, not a screenshot; menu appearance varies by version.",
+          "image": "cp-guide-3.png"
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "id": "net-01",
+      "title": "Getting started",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Networking is like a road system for messages. A computer sends data; switches are local road junctions; routers join different streets. A client asks for something, a server answers. The Internet is a huge network of networks."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "LAN=home or school network; WAN=connects distant networks; WLAN=wireless LAN. A topological drawing shows connections, not the real physical distance."
+        },
+        {
+          "heading": "Getting started",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-01.png"
+        },
+        {
+          "heading": "Install Packet Tracer",
+          "body": "Topology: PC0 → S1 → PC1\n\nOpen Cisco Networking Academy's free Getting Started with Cisco Packet Tracer course. Download Windows installer; run it, sign in with your own Cisco account if asked. Open a blank workspace. Use End Devices for PCs, Network Devices for switches/routers and Connections (lightning icon) for cable choices. Save via File > Save As."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "No IOS commands yet. Drag two PCs and one 2960 switch. Use Copper Straight-Through: PC0 FastEthernet0 to S1 Fa0/1; PC1 Fa0 to S1 Fa0/2. Wait for green links.",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Green links indicate the physical link is up. It does not prove the PCs have working IP settings."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What joins networks? A router. What joins PCs inside a LAN? Usually a switch."
+        }
+      ]
+    },
+    {
+      "id": "net-02",
+      "title": "Cables, ports & topologies",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A wire is a road; a NIC is the door. Ethernet sends frames over copper or fiber. Wi-Fi uses radio waves. Ethernet interfaces have names such as Fa0/1 or Gi0/1. Speed is bits per second, not bytes."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Star topology: endpoints connect to a switch. Mesh gives alternate paths; bus and ring are older patterns. Full-duplex sends and receives simultaneously. Copper Ethernet normally uses straight-through for unlike devices; auto-MDI/MDIX often handles cable pairing. Fiber supports longer distances. PoE carries power and data."
+        },
+        {
+          "heading": "Cables, ports & topologies",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-02.png"
+        },
+        {
+          "heading": "Build and break a link",
+          "body": "Topology: PC0 → S1 → PC1\n\nReuse Lab 01; select switch CLI, Enter, then commands. Remove one cable using Delete tool; reconnect it. Observe port state. For direct PC-PC use crossover or automatic cable selection; modern real adapters may compensate."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "enable\nshow interfaces status\nshow interfaces fa0/1",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "A connected port should show connected/up. A disconnected port should show notconnect/down. Wait while STP initializes."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why does a green cable not guarantee connectivity? Layer 3 addressing may still be wrong."
+        }
+      ]
+    },
+    {
+      "id": "net-03",
+      "title": "OSI & TCP/IP models",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Sending a parcel has layers: write letter, pack it, address it, pass it to the courier. Each networking layer handles one job. OSI seven: Application, Presentation, Session, Transport, Network, Data Link, Physical (7 to 1). TCP/IP groups these into Application, Transport, Internet, Link."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Application HTTP/DNS; Presentation data format/encryption; Session conversation; Transport TCP/UDP; Network IP routing; Data Link MAC/frame; Physical bits. Encapsulation: data → segment/datagram → IP packet → frame → bits; receiver unwraps. Switches commonly act at L2, routers L3."
+        },
+        {
+          "heading": "OSI & TCP/IP models",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-03.png"
+        },
+        {
+          "heading": "Watch a packet move",
+          "body": "Topology: PC0 → S1 → PC1\n\nUse Lab 01. PC0 Desktop > IP Configuration: 192.168.1.10, mask 255.255.255.0. PC1: .20, same mask. Open Simulation; Edit Filters, keep ARP and ICMP. Click Add Simple PDU (envelope), PC0 then PC1. Capture/Forward; click event envelope to see OSI Model and PDU details."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC0 > Desktop > Command Prompt\nping 192.168.1.20",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "ARP may appear first, followed by ICMP echo and reply. Return to Realtime; repeat ping if first attempt times out."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Which layer moves packets between networks? Network (L3). Which identifies local Ethernet devices? Data Link (L2)."
+        }
+      ]
+    },
+    {
+      "id": "net-04",
+      "title": "MAC addresses, switching & ARP",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A MAC is a local delivery label; an IP is a logical address. A switch learns source MAC addresses and remembers the port. It forwards known unicasts to one port, floods unknown unicasts within the VLAN, and floods broadcasts except the incoming port."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "ARP asks 'Who has this IPv4 address?' on the LAN. The owner replies with its MAC. For a remote address, the PC ARPs for its gateway instead. MAC changes at each routed hop; IP usually stays the same unless NAT changes it."
+        },
+        {
+          "heading": "MAC addresses, switching & ARP",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-04.png"
+        },
+        {
+          "heading": "Read the tables",
+          "body": "Topology: PC0 → S1 → PC1\n\nUse Lab 03. Add PC2 .30/24 to Fa0/3. Before ping, inspect switch MAC table. Ping from PC0 to PC1, then PC2. Check entries again. In simulation identify ARP request broadcast vs response unicast."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "S1 CLI:\nenable\nshow mac address-table\nPC0 Command Prompt:\narp -a\nping 192.168.1.20",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "MAC table lists dynamic MACs and ports in VLAN 1. ARP cache shows IP-to-MAC mapping on PC0."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Does ARP find the destination MAC across a router? No; it finds the local next hop."
+        }
+      ]
+    },
+    {
+      "id": "net-05",
+      "title": "IPv4, masks and gateways",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "IPv4 has 32 bits written as four numbers (octets). A subnet mask tells which bits identify the street and which identify the house. Hosts on one subnet talk directly; the default gateway is the exit toward other networks."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "192.168.1.10/24 means first 24 bits network; mask 255.255.255.0. Network .0, usable .1–.254, broadcast .255. Private: 10/8, 172.16/12, 192.168/16. 127/8 loopback; 169.254/16 link-local. Public IPs are globally routable if assigned/routed; private IPs generally need NAT for Internet access."
+        },
+        {
+          "heading": "IPv4, masks and gateways",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-05.png"
+        },
+        {
+          "heading": "Same subnet vs different subnet",
+          "body": "Topology: PC0 → S1 → PC1\n\nUse two PCs and switch. Set PC0 192.168.1.10/24, PC1 .20/24. Ping. Change PC1 to 192.168.2.20/24 without gateway. Ping again. Restore .20 in first subnet. Compare IP and mask before troubleshooting."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC0 Command Prompt:\nipconfig\nping 192.168.1.20\nping 192.168.2.20",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "First ping works. Different subnet with no router fails. Restoring same subnet works."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Can two PCs share exactly the same IP on one LAN? No, it causes an address conflict."
+        }
+      ]
+    },
+    {
+      "id": "net-06",
+      "title": "Subnetting & VLSM",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Imagine cutting 256 plots into smaller neighborhoods. /25 leaves 7 host bits: 128 addresses, normally 126 usable. /26 leaves 6 bits: 64 addresses, 62 usable. Formula for ordinary IPv4 LAN: 2^(32−prefix) − 2. /31 and /32 have special uses."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "For 192.168.10.0/26, block size 64: .0, .64, .128, .192. First subnet usable .1–.62 broadcast .63. Second .65–.126 broadcast .127. VLSM gives larger networks more addresses: allocate biggest first. /27=30 usable; /28=14."
+        },
+        {
+          "heading": "Subnetting & VLSM",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-06.png"
+        },
+        {
+          "heading": "BINARY PRACTICE",
+          "body": "Weights: 128 64 32 16 8 4 2 1\n11000000 = 128 + 64 = 192\n10101000 = 128 + 32 + 8 = 168\n00001010 = 8 + 2 = 10\n192.168.10.93/26: last octet 01011101. Mask 11000000. AND = 01000000 = 64; network .64."
+        },
+        {
+          "heading": "QUICK REFERENCE",
+          "body": "Prefix | mask last octet | usable\n/24 | 0 | 254\n/25 | 128 | 126\n/26 | 192 | 62\n/27 | 224 | 30\n/28 | 240 | 14\n/29 | 248 | 6\n/30 | 252 | 2\nAssumes first 3 mask octets are 255."
+        },
+        {
+          "heading": "Build two /26 networks",
+          "body": "Topology: PC0 / PC1  —  S1        |        S2  —  PC2 / PC3\n\nUse 2 switches with 2 PCs each, no interconnect needed. LAN A: PCs 192.168.10.10, .11; LAN B: .70, .71. Mask all 255.255.255.192. Ping inside each. For VLSM planning allocate 50, 25, 10 hosts in 192.168.20.0/24: .0/26, .64/27, .96/28."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC0: ping 192.168.10.11\nPC2: ping 192.168.10.71\nPractice: What subnet contains 192.168.10.93/26?",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Both local pings succeed. .93 belongs to .64/26, broadcast .127, usable .65–.126."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Need 20 hosts? /27 (30 usable). Need 60? /26 (62 usable)."
+        }
+      ]
+    },
+    {
+      "id": "net-07",
+      "title": "Cisco IOS: how to talk to devices",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "The CLI is a text remote control. User EXEC > checks basics; privileged EXEC # checks and saves; global config (config)# changes settings; interface config changes a port. Tab completes a command; ? gives help. Enter commands without copying the prompt."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "running-config lives in RAM; startup-config is saved. 'no' often removes a setting. 'end' returns to privileged mode; 'exit' moves one level back. Use show commands to confirm, not just assume."
+        },
+        {
+          "heading": "Cisco IOS: how to talk to devices",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-07.png"
+        },
+        {
+          "heading": "Name and save a router",
+          "body": "Topology: Console → R1\n\nDrag a 2911 router. Open CLI, answer no to initial configuration dialog if shown, press Enter. Type commands exactly. The banner is for a lab, not authentication."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "enable\nconfigure terminal\nhostname R1\nbanner motd #Authorized lab only#\nend\nshow running-config\ncopy running-config startup-config",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Accept default destination filename with Enter. 'show startup-config' should include hostname R1. Save the Packet Tracer .pkt file too."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why save running config? Unsaved settings can be lost on reboot."
+        }
+      ]
+    },
+    {
+      "id": "net-08",
+      "title": "Routing between two LANs",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A router is the gate between two neighborhoods. It knows directly connected networks when IPs are configured and ports are up. A PC sends remote packets to gateway; the router chooses an outgoing interface from the routing table."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Default gateway must lie in the PC's subnet. In Cisco IOS routers, Ethernet ports often start administratively down; no shutdown activates them. Longest-prefix match chooses the most specific route."
+        },
+        {
+          "heading": "Routing between two LANs",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-08.png"
+        },
+        {
+          "heading": "Two LANs, one router",
+          "body": "Topology: PC-A → S1 → R1 → S2 → PC-B\n\n2911 R1 Gi0/0 to S1 Gi0/1; Gi0/1 to S2 Gi0/1. Each PC Fa0 to its switch Fa0/1. PC-A .10 in 192.168.10.0/24, gateway .1; PC-B .10 in 192.168.20.0/24, gateway .1. Both mask 255.255.255.0."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\ninterface g0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown\nexit\ninterface g0/1\nip address 192.168.20.1 255.255.255.0\nno shutdown\nend\nshow ip interface brief\nshow ip route",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "R1 should show up/up on both ports and C/L routes. PC-A ping 192.168.20.10 succeeds. Check each gateway first if it fails."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why do switches alone not route between subnets? A normal Layer 2 switch forwards frames, not packets between subnets."
+        }
+      ]
+    },
+    {
+      "id": "net-09",
+      "title": "ICMP, ping, traceroute & troubleshooting",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Ping is a doorbell: it sends an ICMP echo request and measures the reply. Traceroute finds intermediate hops by adjusting TTL/Hop Limit. No ping reply is not always proof a host is down; filtering can block ICMP."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Delay=travel time, jitter=variation, loss=missing packets, throughput=actual rate. Start with physical link, check IP/mask/gateway, then routing, then application. Document every change."
+        },
+        {
+          "heading": "ICMP, ping, traceroute & troubleshooting",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-09.png"
+        },
+        {
+          "heading": "Diagnose a broken gateway",
+          "body": "Topology: PC-A → S1 → R1 → S2 → PC-B\n\nReuse Lab 08. Baseline PC-A ping 192.168.10.1, then 192.168.20.10. Change PC-A default gateway to 192.168.10.99. Try remote ping; local gateway still responds. Restore gateway .1. Observe route path."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC-A:\nipconfig /all\nping 192.168.10.1\nping 192.168.20.10\ntracert 192.168.20.10\nR1:\nshow ip interface brief",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "With wrong gateway remote ping fails; local still works. After restore both respond; traceroute should show R1 then destination."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Local ping works, remote fails: check default gateway and route before replacing cables."
+        }
+      ]
+    },
+    {
+      "id": "net-10",
+      "title": "TCP, UDP, ports & application traffic",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "TCP is like tracked shipping: handshake SYN, SYN-ACK, ACK; sequence numbers and retransmissions support reliable ordered bytes. UDP is like a quick postcard: no built-in handshake or delivery guarantee. Apps choose based on need."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Port numbers identify services; TCP 80 HTTP, 443 HTTPS, 22 SSH; DNS 53 UDP/TCP; DHCP UDP 67/68; SMTP TCP 25, NTP UDP 123, SNMP UDP 161/162. ICMP has no TCP/UDP port. QUIC uses UDP (often 443)."
+        },
+        {
+          "heading": "TCP, UDP, ports & application traffic",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-10.png"
+        },
+        {
+          "heading": "Observe an HTTP session",
+          "body": "Topology: PC → S1 → Web server\n\nOne switch, PC 192.168.1.10/24 and Server-PT 192.168.1.100/24. Server > Services > HTTP On. PC Desktop > Web Browser enter http://192.168.1.100. Simulation filters TCP, HTTP, ARP; step through the events. If already cached, reset simulation and reopen browser."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "No router required on same LAN.\nPC Command Prompt:\nping 192.168.1.100",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Web page loads. PDU details show TCP connection setup and HTTP request/response if modeled by your version."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why not always TCP? UDP suits applications where timely delivery matters more than built-in retransmission."
+        }
+      ]
+    },
+    {
+      "id": "net-11",
+      "title": "VLANs & access ports",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A VLAN is an invisible classroom wall. Students in different rooms cannot broadcast to each other even if plugged into the same physical switch. Each VLAN is a separate Layer 2 broadcast domain; use separate IP subnets."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "An access port belongs to one data VLAN. VLAN 1 is default on many switches; choose VLAN 10 for staff and 20 for guests. A switch learns MAC addresses per VLAN. Inter-VLAN traffic needs routing."
+        },
+        {
+          "heading": "VLANs & access ports",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-11.png"
+        },
+        {
+          "heading": "Two isolated teams",
+          "body": "Topology: PC-A/B → S1 → PC-C/D\n\n2960 S1, four PCs at Fa0/1–4. PCs A/B use 192.168.10.10/.11; C/D 192.168.20.10/.11; all /24, no gateway yet. Assign ports; ping same team, then other team."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "S1:\nenable\nconf t\nvlan 10\nname STAFF\nvlan 20\nname GUEST\nexit\ninterface range fa0/1 - 2\nswitchport mode access\nswitchport access vlan 10\nexit\ninterface range fa0/3 - 4\nswitchport mode access",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "switchport access vlan 20\nend\nshow vlan brief",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Fa0/1–2 in VLAN 10; Fa0/3–4 in VLAN 20. Same VLAN pings work; cross-VLAN fails without routing."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Would assigning same IP subnet to different VLANs make them communicate? No, broadcast domains are separate."
+        }
+      ]
+    },
+    {
+      "id": "net-12",
+      "title": "Trunks & 802.1Q",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "An access cable carries one classroom's traffic. A trunk is a highway carrying multiple classrooms with tags marking which VLAN they belong to. 802.1Q is the common tagging standard. Native VLAN traffic is ordinarily untagged."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Configure both switches with VLANs and matching trunk settings. Allowed list limits which VLANs cross. A native VLAN mismatch causes connectivity or security issues. Access ports do not normally send tagged user traffic."
+        },
+        {
+          "heading": "Trunks & 802.1Q",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-12.png"
+        },
+        {
+          "heading": "Extend VLANs across switches",
+          "body": "Topology: PC-A/C → S1 → S2 → PC-B/D\n\nBuild two 2960 switches linked Gi0/1 to Gi0/1. S1 PC-A Fa0/1 .10 and PC-C Fa0/2 192.168.20.10; S2 PC-B .11 and PC-D 192.168.20.11, all /24. Configure the following on BOTH switches."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "S1 and S2 each:\nenable\nconf t\nvlan 10\nvlan 20\nexit\nint fa0/1\nswitchport mode access\nswitchport access vlan 10\nexit\nint fa0/2\nswitchport mode access\nswitchport access vlan 20\nexit",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "int g0/1\nswitchport mode trunk\nswitchport trunk allowed vlan 10,20\nend\nshow interfaces trunk",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Ping PC-A to PC-B; PC-C to PC-D. Same VLAN across trunk works; cross VLAN fails without L3 routing."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What is the difference between access and trunk? One data VLAN vs multiple tagged VLANs."
+        }
+      ]
+    },
+    {
+      "id": "net-13",
+      "title": "Inter-VLAN routing",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A router can join VLANs like a teacher authorized to enter multiple classrooms. Router-on-a-stick uses one physical Ethernet link with one logical subinterface for each VLAN. A multilayer switch can alternatively route using SVIs and 'ip routing'."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Each VLAN gets a unique gateway; trunk to router carries 802.1Q tags. Physical router interface up, subinterfaces have IP addresses and dot1Q encapsulation. Do not put the same IP on two interfaces."
+        },
+        {
+          "heading": "Inter-VLAN routing",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-13.png"
+        },
+        {
+          "heading": "Route between staff & guests",
+          "body": "Topology: PCs → S1 → R1\n\nReuse Lab 11: connect S1 Gi0/1 to 2911 R1 Gi0/0. Set each PC gateway to .1 of its subnet. Configure trunk on S1 and subinterfaces on R1."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "S1:\nenable\nconf t\nint g0/1\nswitchport mode trunk\nswitchport trunk allowed vlan 10,20\nend\n\nR1:\nenable\nconf t\nint g0/0\nno shutdown\nexit",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "int g0/0.10\nencapsulation dot1Q 10\nip address 192.168.10.1 255.255.255.0\nexit\nint g0/0.20\nencapsulation dot1Q 20\nip address 192.168.20.1 255.255.255.0\nend",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "PC-A ping 192.168.20.10 should now work. 'show ip interface brief' and 'show interfaces trunk' verify; both subinterfaces require correct tags."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "How can VLANs communicate while staying separate at L2? A router or L3 switch routes between them."
+        }
+      ]
+    },
+    {
+      "id": "net-14",
+      "title": "STP, loops and redundancy",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Two paths are useful if one fails, but Ethernet loops can repeat broadcasts forever. Spanning Tree Protocol chooses a root bridge and blocks redundant Layer 2 paths while keeping a backup. Rapid STP converges faster."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Bridge ID uses priority and MAC; lower wins. Root port points toward root; designated port forwards for a segment; alternate can discard. PortFast is for end-device access ports, not switch-to-switch links. BPDU Guard helps protect edge ports."
+        },
+        {
+          "heading": "STP, loops and redundancy",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-14.png"
+        },
+        {
+          "heading": "Create a triangle safely",
+          "body": "Topology: S1 → S2 → S3 → S1\n\nThree 2960 switches: S1 Gi0/1–S2 Gi0/1; S2 Gi0/2–S3 Gi0/1; S3 Gi0/2–S1 Gi0/2. Set root; wait for STP; inspect each switch. Disconnect a forwarding link and observe previously alternate path. Reconnect."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "S1:\nenable\nconf t\nspanning-tree vlan 1 root primary\nend\nshow spanning-tree vlan 1\nS2/S3:\nenable\nshow spanning-tree vlan 1",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "One redundant port should be blocking/discarding depending on STP mode. After link failure a backup may transition to forwarding."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why not disable STP to make all lights green? Layer 2 loops can overwhelm the network."
+        }
+      ]
+    },
+    {
+      "id": "net-15",
+      "title": "EtherChannel & LACP",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Two parallel roads bundled into one logical highway. EtherChannel groups compatible links; LACP negotiates membership. STP views the bundle as one logical port, improving redundancy and combined capacity; one flow may not use all physical links."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "All members need consistent speed/duplex and VLAN settings. LACP active sends negotiation; passive responds. Active/active or active/passive works, passive/passive usually doesn't form. Use matching channel-group on each side."
+        },
+        {
+          "heading": "EtherChannel & LACP",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-15.png"
+        },
+        {
+          "heading": "Bundle two switch links",
+          "body": "Topology: PC → S1 → S2 → PC\n\nUse two 2960 switches with Fa0/23–24 connected directly between them. Begin fresh. PCs on Fa0/1 each 192.168.1.10 and .20/24. Apply same config on BOTH switches."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "S1 and S2:\nenable\nconf t\ninterface range fa0/23 - 24\nswitchport mode trunk\nchannel-group 1 mode active\nexit\ninterface port-channel 1\nswitchport mode trunk\nend\nshow etherchannel summary",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Po1 should be up/in use; members bundled (P). Ping PC to PC, disconnect one bundle member, repeat ping after convergence."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why configure identical trunk mode? Mismatched attributes can prevent bundling."
+        }
+      ]
+    },
+    {
+      "id": "net-16",
+      "title": "CDP / LLDP & network documentation",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Neighbors introduce themselves. Cisco Discovery Protocol (CDP) is Cisco-specific; LLDP is an open standard. They can reveal the directly attached device/port, useful for drawing a network."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Discovery is not routing. It reveals adjacency only. Disable where unnecessary on untrusted edges. Record device, interface, connected peer, address/prefix, VLAN and purpose. Avoid publishing internal diagrams publicly."
+        },
+        {
+          "heading": "CDP / LLDP & network documentation",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-16.png"
+        },
+        {
+          "heading": "Discover your topology",
+          "body": "Topology: S1 → R1\n\nConnect S1 Gi0/1 to R1 Gi0/0. On router bring interface up. Wait for discovery advertisement. Use show on both. Try LLDP if the simulated model supports it."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nint g0/0\nno shutdown\nend\nshow cdp neighbors\nshow cdp neighbors detail\nS1 (optional):\nconf t\nlldp run\nend\nshow lldp neighbors",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "CDP output should show device ID and local/remote interface. LLDP may be unavailable or limited depending on Packet Tracer version."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What if a neighbor isn't listed? Check physical link, discovery enabled, platform support and elapsed time."
+        }
+      ]
+    },
+    {
+      "id": "net-17",
+      "title": "Static and default routing",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A routing table is a road map. A static route tells a router manually where to send packets for a remote network. A default route catches destinations with no more specific route. Unlike a dynamic protocol, static routes do not learn updates automatically."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Connected route C, local L, static S. The longest matching prefix wins first; administrative distance compares route sources for the same prefix; then metric is protocol-specific. Return direction must also have routes."
+        },
+        {
+          "heading": "Static and default routing",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-17.png"
+        },
+        {
+          "heading": "Join two branches",
+          "body": "Topology: PC-A → S1 → R1 → R2 → S2 → PC-B\n\nR1 Gi0/0 LAN A 192.168.10.1/24, R2 Gi0/0 LAN B 192.168.20.1/24. R1 Gi0/1 to R2 Gi0/1: 10.0.0.1/30 and .2/30. PC-A .10 and PC-B .10, each correct .1 gateway. Configure all ports like Lab 08 with no shutdown."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nip route 192.168.20.0 255.255.255.0 10.0.0.2\nend\nshow ip route\nR2:\nenable\nconf t\nip route 192.168.10.0 255.255.255.0 10.0.0.1\nend\nshow ip route",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "PC-A ping 192.168.20.10 works. Remove R1 route with same command prefixed 'no'; remote fails. Restore it. A stub router could use ip route 0.0.0.0 0.0.0.0 next-hop instead."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why is a return route required? Replies need a path back."
+        }
+      ]
+    },
+    {
+      "id": "net-18",
+      "title": "OSPF dynamic routing",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Instead of manually writing every road, routers exchange information. OSPF is a link-state interior routing protocol: neighbors share link-state advertisements, build a topology database, calculate shortest paths by cost. Area 0 is the backbone."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Hello packets discover neighbors. Router ID is a unique 32-bit identifier. Areas, timers and matching network characteristics matter. OSPF cost often relates to bandwidth. Single-area OSPF is a common starting point."
+        },
+        {
+          "heading": "OSPF dynamic routing",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-18.png"
+        },
+        {
+          "heading": "Make routes learn themselves",
+          "body": "Topology: PC-A → S1 → R1 → R2 → S2 → PC-B\n\nReuse Lab 17; remove both static routes. Enable OSPF area 0 on both LAN and transit networks. Use passive interface on PC-facing Gi0/0 to advertise LAN without forming neighbors there."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "R1:\nconf t\nrouter ospf 1\nrouter-id 1.1.1.1\nnetwork 192.168.10.0 0.0.0.255 area 0\nnetwork 10.0.0.0 0.0.0.3 area 0\npassive-interface g0/0\nend\nR2:\nconf t\nrouter ospf 1\nrouter-id 2.2.2.2\nnetwork 192.168.20.0 0.0.0.255 area 0\nnetwork 10.0.0.0 0.0.0.3 area 0",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "passive-interface g0/0\nend",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "On both: show ip ospf neighbor (FULL expected), show ip route (O remote LAN). Ping PC-A to PC-B."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Difference between cost and hop count? OSPF uses interface costs; RIP uses hop count."
+        }
+      ]
+    },
+    {
+      "id": "net-19",
+      "title": "IPv6 addressing & routing",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "IPv6 has 128 bits and hexadecimal groups, e.g. 2001:db8:10::10. Compress leading zeros; use :: once to compress consecutive zero groups. Link-local fe80::/10 is local to the link; global unicast typically 2000::/3. IPv6 does not have broadcast."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "NDP uses ICMPv6 for neighbor discovery, not ARP. SLAAC lets hosts form addresses from router advertisements; DHCPv6 can supply addresses/options. /64 common for LANs. Documentation prefix 2001:db8::/32 is not public Internet routing."
+        },
+        {
+          "heading": "IPv6 addressing & routing",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-19.png"
+        },
+        {
+          "heading": "IPv6 two LANs",
+          "body": "Topology: PC-A → S1 → R1 → S2 → PC-B\n\nReuse Lab 08 topology. Set PC-A IPv6 2001:db8:10::10/64, gateway 2001:db8:10::1. PC-B 2001:db8:20::10/64, gateway 2001:db8:20::1. Enable IPv6 routing and addresses on R1."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nipv6 unicast-routing\nint g0/0\nipv6 address 2001:db8:10::1/64\nno shutdown\nexit\nint g0/1\nipv6 address 2001:db8:20::1/64\nno shutdown\nend\nshow ipv6 interface brief\nshow ipv6 route",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "PC-A ping 2001:db8:20::10. In Simulation inspect ICMPv6/NDP if available. Both connected /64s appear in route table."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "IPv6 broadcast? None; multicast is used for many discovery functions."
+        }
+      ]
+    },
+    {
+      "id": "net-20",
+      "title": "DHCP & relay",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "DHCP is the receptionist handing out address, mask, gateway, DNS and lease time. IPv4 DORA: Discover, Offer, Request, ACK. No manual IP needed. Exclude infrastructure addresses so they are not leased."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "DHCP requests often broadcast initially. Router boundaries stop broadcasts, so configure 'ip helper-address' on client-facing interface when server is on another subnet. DHCP snooping helps prevent unauthorized DHCP replies."
+        },
+        {
+          "heading": "DHCP & relay",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-20.png"
+        },
+        {
+          "heading": "Get automatic addresses",
+          "body": "Topology: PC → S1 → R1\n\n2911 R1 Gi0/0 to 2960 S1; PC to S1. R1 LAN 192.168.30.1/24. Set PC Desktop > IP Configuration > DHCP after following commands."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nint g0/0\nip address 192.168.30.1 255.255.255.0\nno shutdown\nexit\nip dhcp excluded-address 192.168.30.1 192.168.30.20\nip dhcp pool STAFF\nnetwork 192.168.30.0 255.255.255.0\ndefault-router 192.168.30.1\ndns-server 192.168.30.100\nend\nshow ip dhcp binding",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "PC gets .21 or later, /24, gateway .1. DNS .100 is a placeholder until a DNS server exists. Verify with ipconfig /all. Simulation filter DHCP shows DORA."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why can a DHCP client still fail to reach Internet? Lease success doesn't guarantee working gateway, DNS or upstream routing."
+        }
+      ]
+    },
+    {
+      "id": "net-21",
+      "title": "DNS, web & email",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "DNS is a contact list: it translates names into IP addresses. A maps to IPv4, AAAA to IPv6, CNAME aliases, MX identifies mail servers. Clients ask a resolver; it may cache or query other DNS servers."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "HTTP transfers web content; HTTPS uses TLS for confidentiality, integrity and server authentication. SMTP sends mail; IMAP/POP retrieve mail. Packet Tracer models simplified services, not full public DNS or production TLS."
+        },
+        {
+          "heading": "DNS, web & email",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-21.png"
+        },
+        {
+          "heading": "Use a friendly website name",
+          "body": "Topology: PC → S1 → DNS/Web server\n\nReuse same switch with PC .10/24 and Server-PT .100/24, subnet 192.168.1.0. Server > Services > DNS On; add A record www.school.test -> 192.168.1.100. HTTP On. PC IP Configuration DNS Server 192.168.1.100. Open browser http://www.school.test."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC:\nping 192.168.1.100\nnslookup www.school.test\n(if nslookup not available, test with browser)",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Website opens by name. Turn DNS service off, try fresh name or clear cache; direct IP may still work. Simulation shows DNS request then HTTP."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Can DNS be broken while Internet IP routing works? Yes; IP connectivity can succeed while name resolution fails."
+        }
+      ]
+    },
+    {
+      "id": "net-22",
+      "title": "NAT and PAT",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A family shares one postal address for outside correspondence. NAT translates one IP to another at a boundary. PAT (NAT overload) also uses transport identifiers so clients can share a public address. NAT is not a firewall policy by itself."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Inside local=private host address; inside global=translated address. Static NAT maps one-to-one; dynamic NAT uses a pool; overload shares address/ports. Use documentation addresses in this isolated lab."
+        },
+        {
+          "heading": "NAT and PAT",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-22.png"
+        },
+        {
+          "heading": "Translate a private LAN",
+          "body": "Topology: PCs → S1 → R1 → Server\n\nR1 Gi0/0 to S1 LAN 192.168.40.1/24, PCs .10/.11 with gateway .1. R1 Gi0/1 directly to Server Fa0 using Auto cable; router 203.0.113.1/24, server .100/24 gateway .1. HTTP On on server. This is simulated 'outside', not real Internet."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "R1:\nenable\nconf t\nint g0/0\nip address 192.168.40.1 255.255.255.0\nip nat inside\nno shutdown\nexit\nint g0/1\nip address 203.0.113.1 255.255.255.0\nip nat outside\nno shutdown\nexit\naccess-list 1 permit 192.168.40.0 0.0.0.255",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "ip nat inside source list 1 interface g0/1 overload\nend",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Open http://203.0.113.100 from both PCs. R1: show ip nat translations; show ip nat statistics. Expect inside local .10/.11 translated to .1 with distinct TCP ports."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why does the world not directly route RFC1918 private addresses? They are reserved for private networks."
+        }
+      ]
+    },
+    {
+      "id": "net-23",
+      "title": "ACLs and network filtering",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "An ACL is a list at a door: permit or deny matching traffic. Standard IPv4 ACL matches source; extended can match source, destination, protocol and ports. The first matching rule wins, with implicit deny at end."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Apply ACL to an interface and direction relative to router. For a wildcard, 0 means match bit, 1 means ignore bit. Prefer explicit intent and test allowed as well as blocked traffic."
+        },
+        {
+          "heading": "ACLs and network filtering",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-23.png"
+        },
+        {
+          "heading": "Separate guests from staff",
+          "body": "Topology: Guest → S1 → R1 → Staff\n\nReuse Lab 13. Allow guests to reach other destinations but deny their traffic to staff subnet. ACL inbound on R1 guest subinterface. This is a simple stateless demonstration, not a stateful firewall; replies from guest to staff can also be blocked."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nip access-list extended GUEST-IN\ndeny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255\npermit ip any any\nexit\nint g0/0.20\nip access-group GUEST-IN in\nend\nshow access-lists",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Guest ping staff fails; guest ping its gateway works. Remove with no ip access-group GUEST-IN in to restore. Check both directions explicitly."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What happens if no rule matches? Implicit deny."
+        }
+      ]
+    },
+    {
+      "id": "net-24",
+      "title": "Secure access: SSH, passwords & ports",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "SSH encrypts remote CLI traffic; Telnet does not. Use unique strong credentials in production, role-based accounts, management separation, secure backups and logging. Authentication proves identity; authorization limits actions; accounting records them (AAA)."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Port security limits learned MACs on an access port. It is not user authentication; 802.1X provides stronger admission control. Shutdown unused ports. Do not reuse example passwords outside the isolated lab."
+        },
+        {
+          "heading": "Secure access: SSH, passwords & ports",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-24.png"
+        },
+        {
+          "heading": "Connect using SSH",
+          "body": "Topology: PC → S1\n\n2960 S1, PC 192.168.1.10/24 on Fa0/1. Use management VLAN1 for this isolated exercise. Switch hostname S1, domain lab.test, SVI .2. Use sample lab-only secret; do NOT reuse it in real systems."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "S1:\nenable\nconf t\nhostname S1\nip domain-name lab.test\nusername trainee privilege 15 secret LabOnly123!\nenable secret ExampleOnly456!\ninterface vlan 1\nip address 192.168.1.2 255.255.255.0\nno shutdown\nexit\ncrypto key generate rsa",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "ip ssh version 2\nline vty 0 15\nlogin local\ntransport input ssh\nexit\nend\nshow ip ssh\nPC Command Prompt:\nssh -l trainee 192.168.1.2",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Choose RSA modulus 2048 if supported, otherwise simulator-supported 1024 for lab only. If the model has fewer VTY lines, use line vty 0 4. From PC accept lab host key and enter the lab secret. Confirm CLI login; Telnet should not be allowed."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What is more secure for remote CLI, Telnet or SSH? SSH."
+        }
+      ]
+    },
+    {
+      "id": "net-25",
+      "title": "Wireless & WLAN security",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Wi-Fi is radio instead of cable. An access point connects devices to a wired LAN; SSID is its network name. 2.4 GHz travels farther but often crowded; 5/6 GHz can offer more capacity with shorter reach. Channels and interference affect performance."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "WPA2-AES or WPA3 protect wireless access (support varies); enterprise Wi-Fi uses 802.1X/RADIUS. WLC centrally manages APs. Separate guest VLANs; avoid open or WEP networks for sensitive use."
+        },
+        {
+          "heading": "Wireless & WLAN security",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-25.png"
+        },
+        {
+          "heading": "Build a small Wi-Fi LAN",
+          "body": "Topology: Laptop → Wi-Fi router\n\nDrag WRT300N wireless router and Laptop-PT. Router GUI > Wireless: SSID SchoolLab, Security WPA2 Personal, AES if offered, lab-only passphrase. Under Setup enable DHCP. If Laptop lacks wireless NIC, Physical: power off, replace Ethernet module with supported wireless module, power on. PC Wireless > Connect select SSID, passphrase. Desktop IP Configuration DHCP."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "Laptop Command Prompt:\nipconfig\nping <router LAN address shown in GUI>",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Laptop gets LAN IP and gateway. Change passphrase incorrectly then reconnect; restore correct passphrase. Menu names vary by PT version."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Does hiding SSID make a network secure? No, use strong encryption and authentication."
+        }
+      ]
+    },
+    {
+      "id": "net-26",
+      "title": "Security basics for networking",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "CIA: Confidentiality means only allowed people see it, Integrity means data is correct, Availability means service works. Threat is danger; vulnerability is weakness; risk combines likelihood and impact. Defense in depth uses many layers."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Firewall filters traffic; IDS detects and alerts, IPS can block; VPN tunnels protect traffic between endpoints; segmentation isolates groups. Least privilege, patching, MFA, backups and monitoring reduce risk. VPN detection is not proof an IP is malicious."
+        },
+        {
+          "heading": "Security basics for networking",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-26.png"
+        },
+        {
+          "heading": "Practice port security",
+          "body": "Topology: PC-A → S1 → PC-B\n\n2960 S1, PC-A on Fa0/1, PC-B on Fa0/2; same /24. Configure sticky MAC on Fa0/1. Ping to learn. Remove PC-A and attach a different lab PC with unused IP to Fa0/1. Observe restricted traffic. Do not test on someone else's network."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "S1:\nenable\nconf t\nint fa0/1\nswitchport mode access\nswitchport port-security\nswitchport port-security maximum 1\nswitchport port-security mac-address sticky\nswitchport port-security violation restrict\nend\nshow port-security interface fa0/1",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Replacement MAC traffic is restricted; violation counter may increment. In real work confirm change authorization and update approved MAC, rather than bypass protections."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Is a VPN the same thing as a firewall? No: encrypted tunnel vs traffic policy."
+        }
+      ]
+    },
+    {
+      "id": "net-27",
+      "title": "NTP, syslog, SNMP and NOC monitoring",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A NOC watches networks and responds to alerts. NTP aligns timestamps; syslog sends event messages; SNMP reads device metrics like interface status/counters; SNMPv3 supports authentication and privacy. Logs tell what happened; metrics show trends."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "SLA is an agreed service target. MTTR is mean time to restore/repair (define locally). A useful alert includes device, time, symptom, severity, impact, and owner. Avoid guessing root cause or reporting a fix before verification."
+        },
+        {
+          "heading": "NTP, syslog, SNMP and NOC monitoring",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-27.png"
+        },
+        {
+          "heading": "See a link event and log",
+          "body": "Topology: Server → S1 → R1 → S2\n\nUse Lab 08; add Server-PT .100/24 to LAN A switch. Server Services > SYSLOG On; NTP On if available. Set R1 remote logging. Shut and restore R1 Gi0/1 in this isolated lab. Inspect CLI and server syslog service."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nlogging host 192.168.10.100\nntp server 192.168.10.100\nint g0/1\nshutdown\nno shutdown\nend\nshow logging\nshow clock",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Event messages should show interface down/up if modeled; verify NTP status if supported. If logging server unavailable, use local console logs. SNMPv3 configuration is platform-dependent; concept only here."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why synchronize clocks? Correlate events across devices."
+        }
+      ]
+    },
+    {
+      "id": "net-28",
+      "title": "Cloud, WAN, VPN and modern architectures",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "LAN is your school, WAN links schools across a city or world. ISP provides connectivity; MPLS forwards over label-switched networks; Internet VPN encrypts traffic over shared links. SD-WAN manages multiple WAN paths with policies."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Two-tier campus: access plus collapsed core/distribution; three-tier separates access, distribution and core. Spine-leaf often serves data centers. Cloud VPC/VNet is a logical network; virtual switches, hypervisors and containers change implementation, not IP basics."
+        },
+        {
+          "heading": "Cloud, WAN, VPN and modern architectures",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-28.png"
+        },
+        {
+          "heading": "Model two branch offices",
+          "body": "Topology: Branch A → WAN → Branch B\n\nUse Lab 17 or 18. Label transit as 'WAN / ISP model'. Add note that it's only a routed simulation, not a real MPLS/SD-WAN/VPN. Observe ping/traceroute and draw each LAN, gateway and WAN link. Diagram an encrypted overlay separately."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PC-A:\ntracert 192.168.20.10\nR1:\nshow ip route",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Document each hop and failure point. Packet Tracer cannot represent every cloud service or real performance; no VPN encryption is implied by a plain routed link."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "What is the difference between a WAN and VPN? WAN connects distant networks; a VPN creates a protected logical tunnel."
+        }
+      ]
+    },
+    {
+      "id": "net-29",
+      "title": "Automation, APIs, JSON and AI",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Instead of entering the same commands on 100 routers, automation uses programs and templates. A controller provides centralized policy; northbound APIs are for apps, southbound interfaces talk to devices. REST commonly uses HTTP methods GET, POST, PUT/PATCH, DELETE."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "JSON carries structured key/value data, e.g. {\"device\":\"R1\",\"up\":true}. YANG models configuration; NETCONF/RESTCONF use models. Ansible uses playbooks; Terraform describes desired infrastructure. AI can summarize alerts but must be checked; never paste credentials into public tools."
+        },
+        {
+          "heading": "Automation, APIs, JSON and AI",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-29.png"
+        },
+        {
+          "heading": "Make a device inventory",
+          "body": "Topology: R1/R2 → Inventory\n\nIn PT reuse Lab 17, run 'show ip interface brief' on each router. Record device, port, IP, status, peer. Open a text editor outside Packet Tracer; build the example JSON. Compare actual vs expected interface state. No live API is required."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "show ip interface brief\n\nExample JSON:\n{\"device\":\"R1\",\"interfaces\":[{\"name\":\"G0/0\",\"ip\":\"192.168.10.1\",\"expected\":\"up\",\"actual\":\"up\"}]}",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Save inventory.json. Manually set an 'actual':'down' value and identify mismatch. Test real automation only in owned lab with approved tools. PT has limited API support."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why use structured JSON instead of screenshots? Programs can parse fields consistently."
+        }
+      ]
+    },
+    {
+      "id": "net-30",
+      "title": "Windows/Linux commands and troubleshooting tickets",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A real network engineer also checks endpoints. Windows ipconfig /all, ping, tracert, nslookup, route print; Linux ip addr, ip route, ping, traceroute or tracepath, dig, ss -tuln. Command availability depends on system and installed packages."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "A repeatable workflow: scope, impact, reproduce; physical; IP; gateway; route; DNS; application; verify; document. Don't reset a production device without authorization. A ticket should state observable facts, time, affected devices and next step."
+        },
+        {
+          "heading": "Windows/Linux commands and troubleshooting tickets",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-30.png"
+        },
+        {
+          "heading": "Solve a DNS outage",
+          "body": "Topology: PC → S1 → DNS/Web server\n\nUse Lab 21. First show website by IP and name works. Misconfigure PC DNS to unused 192.168.1.99. Test name/IP. Restore DNS .100; check again (cache may require new hostname). Save before/after proof."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "PT PC:\nipconfig /all\nping 192.168.1.100\nnslookup www.school.test\nOn owned Linux terminal (not PT):\nip addr\nip route\nss -tuln",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Ticket: name lookup failed; direct IP worked; incorrect DNS setting; restored approved DNS; verified browser access. Do not claim this was real employment."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "If web fails by name but works by IP, which layer/service first? DNS."
+        }
+      ]
+    },
+    {
+      "id": "net-31",
+      "title": "Layer 3 switches & gateway resilience",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "A multilayer switch combines local switching and IP routing. An SVI is a virtual interface for a VLAN; 'ip routing' allows routing between SVIs. HSRP and VRRP provide a shared virtual gateway so another router can take over if the active one fails."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "A gateway IP must be reachable on the VLAN. A routed physical port uses 'no switchport' on supported L3 hardware. FHRP provides gateway redundancy, not necessarily firewall session replication."
+        },
+        {
+          "heading": "Layer 3 switches & gateway resilience",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-31.png"
+        },
+        {
+          "heading": "Route with a multilayer switch",
+          "body": "Topology: PC-A → L3 switch → PC-B\n\nUse a 3560 multilayer switch. PC-A Fa0/1 192.168.10.10/24 gateway .1; PC-B Fa0/2 192.168.20.10/24 gateway .1. Configure VLANs and SVI IPs, enable routing. HSRP/VRRP concept only in this exercise."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 2",
+          "body": "enable\nconf t\nvlan 10\nvlan 20\nexit\nint fa0/1\nswitchport mode access\nswitchport access vlan 10\nexit\nint fa0/2\nswitchport mode access\nswitchport access vlan 20\nexit",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 2",
+          "body": "int vlan 10\nip address 192.168.10.1 255.255.255.0\nno shutdown\nexit\nint vlan 20\nip address 192.168.20.1 255.255.255.0\nno shutdown\nexit\nip routing\nend\nshow ip route",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Both SVIs should be up when active ports exist in respective VLANs; ping cross VLAN. If a port is down, inspect VLAN and interface status."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why use redundant gateways? Endpoints can keep a stable gateway IP while one device fails."
+        }
+      ]
+    },
+    {
+      "id": "net-32",
+      "title": "DHCP relay across a router",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "The DHCP server may be in a different department. A relay forwards client broadcasts to the server and identifies the client subnet so the server selects its matching pool."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "Place helper-address on the interface receiving requests from the client VLAN. Server needs a route back to that subnet. Distinguish router DHCP pool (Lab 20) from centralized server DHCP."
+        },
+        {
+          "heading": "DHCP relay across a router",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-32.png"
+        },
+        {
+          "heading": "Central DHCP across two LANs",
+          "body": "Topology: Client → S1 → R1 → S2 → DHCP server\n\nReuse Lab 08: LAN A client PC on 192.168.10.0/24. LAN B Server-PT 192.168.20.100/24 gateway 192.168.20.1. Server > Services > DHCP On; add pool CLIENTS, gateway 192.168.10.1, DNS 192.168.20.100, start 192.168.10.50, mask 255.255.255.0, max users 50; Add/Save. PC-A select DHCP."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 1",
+          "body": "R1:\nenable\nconf t\nint g0/0\nip helper-address 192.168.20.100\nend\nshow running-config\nPC-A:\nipconfig /all",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "PC-A gets 192.168.10.50 or other lease in scope. Ping gateway and server. If wrong pool, examine relay interface and pool network values."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Why configure the relay on client-facing interface? Initial clients broadcast there."
+        }
+      ]
+    },
+    {
+      "id": "net-33",
+      "title": "Capstone: branch-office network",
+      "sections": [
+        {
+          "heading": "LIKE YOU ARE IN CLASS 5",
+          "body": "Build your own small enterprise in Packet Tracer. Complete in stages; save a checkpoint for each. Combine VLANs, routing, DHCP, DNS, HTTP and guest ACL. This is an original portfolio simulation, not a job experience."
+        },
+        {
+          "heading": "NETWORK ENGINEER WORDS",
+          "body": "HQ staff VLAN10 subnet 192.168.10.0/24; HQ guests VLAN20 192.168.20.0/24; branch LAN 192.168.30.0/24; WAN 10.0.0.0/30. HQ R1 subinterfaces .1; branch R2 LAN .1; transit R1 .1, R2 .2. Branch server .100/24, gateway .1. HQ staff PC use DHCP; guest .10 static with gateway .1."
+        },
+        {
+          "heading": "Capstone: branch-office network",
+          "body": "Original illustrated diagram. Use the lab instructions for exact device and port settings.",
+          "image": "cp-33.png"
+        },
+        {
+          "heading": "Build and verify a complete topology",
+          "body": "Topology: HQ PCs → S1 → R1 → R2 → S2 → server\n\nTwo 2911 routers R1/R2; two 2960 switches S1/S2; HQ staff PC S1 Fa0/1, guest PC Fa0/3; S1 Gi0/1 to R1 Gi0/0. R1 Gi0/1 to R2 Gi0/1. R2 Gi0/0 to S2 Gi0/1; server S2 Fa0/1, branch PC Fa0/2 (192.168.30.10/24, gateway .1). Apply switch config on next slide then router commands."
+        },
+        {
+          "heading": "CLI walkthrough: step 1 of 9",
+          "body": "S1:\nenable\nconf t\nvlan 10\nname STAFF\nvlan 20\nname GUEST\nexit\nint fa0/1\nswitchport mode access\nswitchport access vlan 10\nexit\nint fa0/3\nswitchport mode access",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 2 of 9",
+          "body": "switchport access vlan 20\nexit\nint g0/1\nswitchport mode trunk\nswitchport trunk allowed vlan 10,20\nend",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 3 of 9",
+          "body": "R1:\nenable\nconf t\nint g0/0\nno shutdown\nexit\nint g0/0.10\nencapsulation dot1Q 10\nip address 192.168.10.1 255.255.255.0\nexit\nint g0/0.20\nencapsulation dot1Q 20\nip address 192.168.20.1 255.255.255.0\nexit",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 4 of 9",
+          "body": "int g0/1\nip address 10.0.0.1 255.255.255.252\nno shutdown\nexit",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 5 of 9",
+          "body": "R1 continued:\nip dhcp excluded-address 192.168.10.1 192.168.10.20\nip dhcp pool HQ-STAFF\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 192.168.30.100\nexit\nrouter ospf 1\nrouter-id 1.1.1.1\nnetwork 192.168.10.0 0.0.0.255 area 0\nnetwork 192.168.20.0 0.0.0.255 area 0\nnetwork 10.0.0.0 0.0.0.3 area 0\npassive-interface g0/0.10\npassive-interface g0/0.20",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 6 of 9",
+          "body": "end",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 7 of 9",
+          "body": "R2:\nenable\nconf t\nint g0/0\nip address 192.168.30.1 255.255.255.0\nno shutdown\nexit\nint g0/1\nip address 10.0.0.2 255.255.255.252\nno shutdown\nexit\nrouter ospf 1\nrouter-id 2.2.2.2\nnetwork 192.168.30.0 0.0.0.255 area 0",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 8 of 9",
+          "body": "network 10.0.0.0 0.0.0.3 area 0\npassive-interface g0/0\nend",
+          "code": true
+        },
+        {
+          "heading": "CLI walkthrough: step 9 of 9",
+          "body": "R1 guest ACL (after baseline testing):\nconf t\nip access-list extended GUEST-IN\ndeny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255\npermit ip any any\nexit\nint g0/0.20\nip access-group GUEST-IN in\nend",
+          "code": true
+        },
+        {
+          "heading": "EXPECTED RESULT",
+          "body": "Server DNS On: add A record www.office.test -> 192.168.30.100; HTTP On. Staff PC DHCP; guest and branch static. Verify OSPF FULL, staff ping branch server, web by name, guest ping staff blocked and guest ping branch succeeds. Save configs and .pkt. Screenshot topology and verification."
+        },
+        {
+          "heading": "INTERVIEW CHECK",
+          "body": "Interview: Explain VLAN isolation, OSPF path, DHCP lease and ACL outcome with your own screenshots."
+        }
+      ]
+    }
+  ]
+}

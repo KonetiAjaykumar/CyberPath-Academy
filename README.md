@@ -1,92 +1,58 @@
-# 🛡️ CyberPath Academy
+# CyberPath Academy v2
 
-**Empowering Every Child and Beginner to Become a Cyber Defender.**
+A static, mobile-friendly independent cybersecurity learning platform. It replaces the original browser-local fake accounts with a real Firebase Authentication and Cloud Firestore integration, plus honest guest study mode. The design retains CyberPath's dark cyan/green visual identity. It does not implement live attacks, port scans, a fabricated mentor, fake student numbers, or unverified certification.
 
-CyberPath Academy is a completely free, gamified, high-fidelity cybersecurity education platform built to bridge the digital learning divide. It introduces beginners and underprivileged students worldwide to computer fundamentals, network communication, Linux commands, web application security, defensive cyber-attack education, and industry-grade security tools.
+## What is included
 
----
+- 8 paths, 73 lessons/practice guides
+- 33 networking chapters, 36 original diagrams (including 3 annotated Packet Tracer interface guides), CLI configuration and verification steps
+- Computer fundamentals, Linux exercises for your own VM, cybersecurity fundamentals, web defense, SOC sample-log and incident exercises, networking/NOC interview prep and career practice
+- Quiz feedback, self-checks, path progress, guest learning, personal completion and practice XP
+- Email/password registration, sign-in, verification and reset with Firebase, plus Google sign-in via Firebase Auth; no passwords are saved by this app
+- Firestore stores validated completion records per verified user; rules permit each account to read/write only its own records
+- No public forum/leaderboard/certification or admin panel until a verified, moderated backend and appropriate rules are implemented
 
-## 🚀 Key Features
+## Preview locally
 
-1. **Structured Learning Roadmap**: Interactive visual roadmap tracking 8 sequential career modules:
-   - **Path 1**: Computer Fundamentals
-   - **Path 2**: Networking Fundamentals
-   - **Path 3**: Linux Fundamentals
-   - **Path 4**: Cybersecurity Fundamentals
-   - **Path 5**: Web Security
-   - **Path 6**: Ethical Hacking Fundamentals
-   - **Path 7**: Cyber Attacks Education (Defensive and Ethical)
-   - **Path 8**: Security Tools Introduction
+Open a terminal in this folder and run:
 
-2. **In-Browser Terminal Laboratories**:
-   - 💻 **Linux CLI Challenge**: Navigate directory structures, update privileges with `chmod`, and locate configuration flags.
-   - 🔌 **ICMP Ping & Traceroute**: Issue echo requests and visually trace packet hops between client and ISP nodes.
-   - 🔍 **Wireshark Packet Dissector**: Dissect captured hex payloads to isolate security leaks.
-   - 🛡️ **SQL Injection Sandbox**: Formulate logic bypass statements and watch the visual SQL queries evaluate.
-   - ⚠️ **XSS Social Feed**: Inject script tags, observe browser alert responses, and study cookie theft.
-   - 🛠️ **Burp Suite Interceptor**: Modify cookie header parameters (`role=user` → `role=admin`) in a proxy panel to gain access.
-
-3. **Gamification & Progress System**:
-   - **XP and Levels**: Pass lessons (+50 XP), solve labs (+100-250 XP), and level up automatically.
-   - **Achievements Grid**: Unlock specific badges for learning milestones.
-   - **Streak Monitor**: Track active login days.
-   - **SVG Certificate Generator**: Dynamically compile verified graduation certificates containing student cnames, downloadable as scalable vector graphics (`.svg`) or printable.
-
-4. **Community Collaboration**:
-   - Discuss lessons, post replies, and ask questions.
-   - Click "Ask a Mentor" to receive simulated professional advisory feedback.
-
-5. **Administrator Panel**:
-   - Review registered student progression logs.
-   - Download student progress reports as spreadsheet CSV files.
-   - Compile new custom learning paths and append custom lesson modules/quizzes.
-
----
-
-## 📂 Codebase Layout
-
-```
-CyberPath Academy/
-├── index.html                   # SPA main grid layout, modals, and container shells
-├── README.md                    # Project documentation
-├── css/
-│   ├── styles.css               # Core variables, grids, layout structure, and grid animations
-│   └── components.css           # Component layouts for dashboards, roadmaps, and terminals
-└── js/
-    ├── state.js                 # LocalStorage persistence, levels/XP math, paths dataset
-    ├── router.js                # Hashchange routing listeners and guest route guards
-    ├── ui.js                    # Avatar details, toast notifications, SVG certificates
-    └── components/
-        ├── auth.js              # Login and registration templates
-        ├── dashboard.js         # Student analytics details and leaderboard ranks
-        ├── courses.js           # Roadmap nodes lists and unified lesson viewer
-        ├── quiz.js              # Multiple choice examination engine
-        ├── labs.js              # Sandbox terminals and packet analyzer frames
-        ├── forum.js             # Discussion threads list and reply forms
-        └── admin.js             # CSV exports and course compiler inputs
+```sh
+python -m http.server 8000
 ```
 
----
+Visit http://localhost:8000. Do **not** double-click index.html: the site uses JavaScript modules and loads curriculum JSON over HTTP. The unconfigured site intentionally starts as a fully usable guest-only site.
 
-## 💻 Running the Sandbox Locally
+## Connected Firebase project (setup completed)
 
-The application runs purely in the client-side browser with **zero external compiler dependencies, servers, or installations**:
-1. Clone or download this repository.
-2. Double-click the file `index.html` or drag it into any modern web browser (Chrome, Edge, Firefox, Safari).
-3. Register a student defender username to begin!
+CyberPath Academy now points to the dedicated Spark-plan Firebase project `cyberpath-academy-ce20b` owned by the personal Gmail account selected by the project owner. Email/password and Google sign-in are enabled, GitHub Pages domain is authorized, and an eight-character minimum password policy is enforced. Firestore default database is located in Mumbai (asia-south1). The provided security rules are published; Firebase Rules Playground verified guest denial, owner allow, and cross-account denial. Analytics, Gemini setup and paid backups were not enabled.
 
----
+The following steps document how to reproduce or migrate the setup.
 
-## 🌐 Deploying to GitHub Pages
+1. In https://console.firebase.google.com/, create a **new, dedicated project** for CyberPath Academy. Do not reuse an unrelated production project. Start with Spark/free plan; do not enable paid services or billing unless you intentionally choose them.
+2. Project settings → Your apps → Add a Web app. Copy the public JavaScript Firebase config object.
+3. Replace `export const firebaseConfig = null;` in `firebase-config.js` with that object. Never add a service-account key, OAuth client secret, private key or personal password.
+4. Authentication → Sign-in method: enable Email/Password. Optionally enable Google and configure the support email. Use a strong password policy (at least eight characters) and email enumeration protection. Authentication → Settings → Authorized domains: add your actual GitHub Pages host (for this site, `konetiajaykumar.github.io`) if not already authorized. Add localhost for local development if needed.
+5. Firestore Database → Create database in **production mode**. Choose a suitable region. In Firestore Rules, publish the provided `firestore.rules` **to this project only**, not to a different app's database. Never use unrestricted test mode. All unmatched collections are denied by default.
+6. Publish an accurate privacy policy with your contact details, account data deletion process, data location/retention and learner age/consent guidance before opening signups. If serving children, obtain appropriate privacy/legal guidance. Guest mode requires no personal account.
+7. Test registration, verification email, login, logout, password reset, Google popup and progress syncing on two browsers. Test separate accounts cannot read or modify each other's data. Keep the unconfigured guest-only version until these checks pass.
+8. Review Firebase free quota and current terms. This app has no billing mechanism. If the service reaches a quota, handle the problem rather than enabling billing silently.
 
-To host this platform online for free:
-1. Open the repository settings on **GitHub**.
-2. Select the **Pages** tab on the left navigation menu.
-3. Under **Build and deployment**, select **Deploy from a branch** as the source.
-4. Set the branch to `main` and path to `/ (root)`, then click **Save**.
-5. Your application will be live at `https://<your-username>.github.io/CyberPath-Academy/` within minutes.
+Official references:
+- https://firebase.google.com/docs/web/setup
+- https://firebase.google.com/docs/auth/web/password-auth
+- https://firebase.google.com/docs/auth/web/google-signin
+- https://firebase.google.com/docs/firestore/security/rules-conditions
 
----
+**Important:** The actual public Firebase web configuration is included. Firebase Authentication and Firestore are configured; confirm real end-to-end registration, verification, Google popup and sync on the live website before announcing them as tested. Guest progress is not automatically merged into an account and stays on the same browser. The UI does not display sensitive private records or simulate a signed-in identity.
 
-## ⚠️ Defensive & Academic Warning
-*CyberPath Academy materials are built strictly for defensive and ethical academic research purposes. Port scanning, exploiting vulnerabilities, or capturing traffic on network assets without explicit owner authorization is illegal.*
+## Deploy to existing GitHub Pages
+
+Back up the current branch before replacing its frontend. The live-ready version uses a flattened static frontend at the repository root (cp-*.png diagrams and cp-*.json curriculum). The old css/ and js/ directory files are retained in repository history but are not loaded by the new index.html. Place the contents of this folder in the root of `KonetiAjaykumar/CyberPath-Academy`, the new index.html does not reference the previous mock-auth scripts. The included public web config points to the connected CyberPath project; never add private credentials to the repository. Commit and push on a new branch first, verify the preview, then merge to the branch configured for GitHub Pages. Ensure GitHub Settings → Pages → selected branch and /(root) match the deployment. The application uses relative asset paths and hash routes for compatibility with repository subpaths.
+
+Development source references are linked on the About screen. All original networking illustrations are included as assets. The course does not claim professional accreditation. Lab devices/ports may vary by Packet Tracer version.
+
+## Technical scope and testing
+
+Static ES modules, CSS, JSON, Firebase browser SDK 12.7.0. Firestore document shape: /users/{uid}/progress/{lessonId} with `done: true`, `updatedAt: serverTimestamp()`. The progress indicator is self-reported practice, not proof of certification. All rendered content escapes dynamic text; no untrusted user HTML is supported. The account service is never simulated.
+
+Firebase Emulator Suite can be used for rule tests. Install Firebase CLI with Node and Java as required. Create a separate copy of firebase-config.js for testing using a demo project ID and set emulator=true; run `firebase emulators:start --only auth,firestore --project demo-cyberpath`. Restore emulator=false and supply the real config only after testing. Never deploy demo configuration to production.
