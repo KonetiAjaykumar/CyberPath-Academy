@@ -465,3 +465,15 @@ footer strong { color:var(--text); }
  .career-stage-body .stage-lessons{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.career-choice,.career-stage-chevron{transition:none}}
+
+/* Mastery track: visible learning goals, evidence and progress */
+.mastery-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);margin:18px 0;}
+.mastery-overview h2{margin:6px 0 8px}
+.mastery-overview p{color:var(--muted);font-size:.94rem;margin:0 0 12px}
+.mastery-overview small{display:block;color:var(--muted);font-size:.77rem;line-height:1.4;margin-top:9px}
+.mastery-stats{background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:12px;display:grid;gap:4px}
+.mastery-stats>strong{font-size:1.45rem;line-height:1.2;color:var(--text)}
+.mastery-stats>span{color:var(--muted);font-size:.79rem}
+.mastery-stats .progress{margin:3px 0 9px}
+.mastery-stats .mastery-status{color:var(--cyan);padding:7px;border-radius:7px;background:var(--accent-soft);font-weight:650}
+@media(max-width:800px){.mastery-overview{grid-template-columns:1fr;padding:16px;gap:11px}.mastery-overview .actions{gap:8px}.mastery-overview .btnlink{width:100%;white-space:normal}.mastery-stats{padding:12px}}
