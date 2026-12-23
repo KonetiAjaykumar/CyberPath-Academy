@@ -20,3 +20,12 @@ export async function verified(){const user=auth?.currentUser;if(!user)return nu
 export async function resend(){return api.sendEmailVerification(auth.currentUser)}
 export async function loadProgress(uid){const docs=await api.getDocs(api.collection(db,'users',uid,'progress'));return new Set(docs.docs.filter(d=>d.data().done===true).map(d=>d.id))}
 export async function setDone(uid,id,done){const ref=api.doc(db,'users',uid,'progress',id);if(done){await api.setDoc(ref,{done:true,updatedAt:api.serverTimestamp()});}else{await api.deleteDoc(ref)}}
+
+export async function setDisplayName(uid,name){
+ const user=auth?.currentUser;
+ if(!user||user.uid!==uid)throw new Error('Account changed. Sign in again.');
+ const value=String(name).trim();
+ if(!value||value.length>80||/[\u0000-\u001f\u007f]/.test(value))throw new Error('Invalid name');
+ await api.updateProfile(user,{displayName:value});
+ return user;
+}

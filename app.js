@@ -1,4 +1,4 @@
-import * as cloud from './backend.js';
+import * as cloud from './backend.js?v=20261223-name';
 import {masteryPaths,networkingQuizzes} from './mastery.js';
 import {labs,validateCheck} from './labs.js';
 import {support,operations,careerSkills,projects,tracks,official} from './career.js';
@@ -146,12 +146,34 @@ function accountProgressPanel(user){
 function signedInProfile(user){
  const name=String(user.displayName||'').trim(),email=String(user.email||''),initial=(name||email||'L').slice(0,1).toLocaleUpperCase();
  const info=[['Display name',name||'Not set'],['Email address',email||'Not available'],['Sign-in method',accountProviderNames(user)],['Member since',displayAccountDate(user.metadata?.creationTime)],['Last sign-in',displayAccountDate(user.metadata?.lastSignInTime,true)],['Account status',user.emailVerified?'Verified learner':'Email verification pending']];
- return '<div class="account-profile"><div class="account-profile-banner"><div class="account-avatar" aria-hidden="true">'+esc(initial)+'</div><div class="account-profile-identity"><p class="eyebrow">CYBERPATH LEARNER</p><h3>'+esc(name||'My learner account')+'</h3><p>'+esc(email||'Email not available')+'</p><span class="account-verification '+(user.emailVerified?'verified':'pending')+'">'+(user.emailVerified?'✓ Verified account':'Email not verified')+'</span></div></div><section class="account-section account-identity"><h3>Account information</h3><dl class="account-facts">'+info.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>'+(!user.emailVerified?'<p class="note">Verify your email before accessing lessons, labs or syncing progress.</p><div class="dialog-actions verify-actions"><button id="verifyAgain">Refresh verification</button><button id="resend" class="outline">Resend verification email</button></div>':'')+accountProgressPanel(user)+'<div class="account-security"><div><h3>Account & privacy</h3><p>Your password is handled by Firebase and is never shown here.</p></div><div><a href="#privacy" id="privacyAccount" class="account-dismiss">Privacy policy</a><button id="signOut" class="outline">Sign out</button></div></div></div>'
+ return '<div class="account-profile"><div class="account-profile-banner"><div class="account-avatar" aria-hidden="true">'+esc(initial)+'</div><div class="account-profile-identity"><p class="eyebrow">CYBERPATH LEARNER</p><h3>'+esc(name||'My learner account')+'</h3><p>'+esc(email||'Email not available')+'</p><span class="account-verification '+(user.emailVerified?'verified':'pending')+'">'+(user.emailVerified?'✓ Verified account':'Email not verified')+'</span></div></div><section class="account-section account-identity"><div class="account-section-top"><h3>Account information</h3><button class="outline" id="editName" type="button" aria-expanded="false" aria-controls="nameForm">Edit name</button></div><form id="nameForm" hidden><label for="displayName">Your name</label><input id="displayName" type="text" autocomplete="name" maxlength="80" required value="'+esc(name)+'"><div class="account-name-actions"><button type="submit">Save name</button><button id="cancelName" class="outline" type="button">Cancel</button></div><p id="nameStatus" role="status"></p></form><dl class="account-facts">'+info.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>'+(!user.emailVerified?'<p class="note">Verify your email before accessing lessons, labs or syncing progress.</p><div class="dialog-actions verify-actions"><button id="verifyAgain">Refresh verification</button><button id="resend" class="outline">Resend verification email</button></div>':'')+accountProgressPanel(user)+'<div class="account-security"><div><h3>Account & privacy</h3><p>Your password is handled by Firebase and is never shown here.</p></div><div><a href="#privacy" id="privacyAccount" class="account-dismiss">Privacy policy</a><button id="signOut" class="outline">Sign out</button></div></div></div>'
 }
 
 function accountUI(){dialog.classList.toggle('account-profile-open',Boolean(currentUser));const btn=$('#account');btn.textContent=currentUser?'My account':'Account';let markup;if(loadingCloud)markup='<p>Connecting to authentication…</p>';else if(!cloud.configured||!cloudReady)markup='<p class="note">Authentication is currently unavailable. Please refresh and try again. Learning requires an account.</p>';else if(currentUser)markup=signedInProfile(currentUser);else markup='<div class="account-welcome"><span class="eyebrow">YOUR LEARNING JOURNEY</span><h3>Welcome to CyberPath</h3><p class="muted">Sign in or create a free account to access lessons, labs, your progress and learning tools.</p></div><form id="loginForm"><label for="email">Email</label><input type="email" id="email" required autocomplete="email"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required><div class="dialog-actions"><button type="submit">Sign in</button><button type="button" id="signup" class="outline">Create account</button><button type="button" id="reset" class="outline">Reset password</button><button type="button" id="google" class="outline">Continue with Google</button></div></form><p class="muted"><a href="#privacy" id="privacyAccount">Privacy policy</a></p>';accountBody.innerHTML=markup+'<p role="status" id="auth-status"></p>';
  document.querySelectorAll('#accountBody .account-dismiss,#accountBody #privacyAccount').forEach(a=>a.addEventListener('click',()=>dialog.close()));
  const operation=async(fn,success)=>{try{status('Please wait…');await fn();if(success)status(success);}catch(e){status('Unable to complete request. '+(e.code||'Please try again.'))}};
+ const nameForm=$('#nameForm'),editName=$('#editName');
+ if(nameForm&&editName){
+  const field=$('#displayName'),save=nameForm.querySelector('[type=submit]'),cancel=$('#cancelName'),message=$('#nameStatus');
+  const original=field.value,uid=currentUser.uid,epoch=authEpoch;
+  const closeEditor=()=>{nameForm.hidden=true;editName.setAttribute('aria-expanded','false');field.value=original;message.textContent='';editName.focus()};
+  editName.onclick=()=>{if(!nameForm.hidden){closeEditor();return}nameForm.hidden=false;editName.setAttribute('aria-expanded','true');field.focus();field.select()};
+  cancel.onclick=closeEditor;
+  nameForm.onsubmit=async e=>{
+   e.preventDefault();
+   const name=field.value.trim();
+   if(!name||name.length>80||/[\u0000-\u001f\u007f]/.test(name)){message.textContent='Enter a name of 1–80 characters.';return}
+   if(epoch!==authEpoch||currentUser?.uid!==uid)return;
+   field.disabled=save.disabled=cancel.disabled=editName.disabled=true;message.textContent='Saving your name…';
+   try{
+    const updated=await cloud.setDisplayName(uid,name);
+    if(epoch!==authEpoch||currentUser?.uid!==uid)return;
+    currentUser=updated;accountUI();$('#editName')?.focus();toast('Your name has been saved.');
+   }catch{
+    if(epoch===authEpoch&&currentUser?.uid===uid){message.textContent='Could not save your name. Please try again.';field.disabled=save.disabled=cancel.disabled=editName.disabled=false;}
+   }
+  };
+ }
  const form=$('#loginForm');if(form){form.addEventListener('submit',e=>{e.preventDefault();operation(()=>cloud.signIn($('#email').value,$('#password').value))});$('#signup').onclick=()=>{if(form.reportValidity())operation(()=>cloud.register($('#email').value,$('#password').value),'Check your email for verification.');};$('#reset').onclick=()=>{if($('#email').reportValidity())operation(()=>cloud.reset($('#email').value),'If the address is registered, check your inbox for the reset email.')};$('#google').onclick=()=>operation(()=>cloud.google());}
  $('#signOut')?.addEventListener('click',()=>operation(()=>cloud.logout()));$('#resend')?.addEventListener('click',()=>operation(()=>cloud.resend(),'Verification email requested.'));$('#verifyAgain')?.addEventListener('click',()=>operation(async()=>{let user=await cloud.verified();await onUser(user)},'Verification checked.'));if(loadError)status(loadError);
 }

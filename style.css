@@ -525,3 +525,11 @@ footer strong { color:var(--text); }
 .account-security>div:last-child { display:flex;align-items:center;flex:0 0 auto;gap:10px;font-size:.78rem; }
 .account-security button { white-space:nowrap;min-height:36px;font-size:.83rem; }
 @media(max-width:480px){#accountDialog.account-profile-open{padding:15px}.account-profile-banner{padding:13px;gap:9px}.account-avatar{width:46px;height:46px;flex-basis:46px}.account-profile-identity h3{font-size:1.1rem}.account-facts{gap:7px}.account-facts div{padding:8px}.account-facts dd{font-size:.8rem}.account-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.account-next{align-items:stretch;flex-direction:column}.account-next .btnlink{width:100%}.account-security{align-items:flex-start;flex-direction:column}.account-security>div:last-child{justify-content:space-between;width:100%}}
+
+#nameForm {padding:12px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--panel2)}
+#nameForm[hidden] {display:none}
+#nameForm input {width:100%;margin:5px 0 10px}
+.account-name-actions {display:flex;flex-wrap:wrap;gap:8px}
+#nameStatus {margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+#nameStatus:empty {display:none}
+#editName {white-space:nowrap;font-size:.8rem;padding:7px 12px}
