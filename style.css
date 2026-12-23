@@ -236,3 +236,120 @@ footer strong { color:var(--text); }
   .hero-panel-head { flex-wrap:wrap; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+
+/* CyberPath journey: each numbered waypoint is a course destination. */
+.journey-overview { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:23px; border-radius:var(--radius); border:1px solid var(--line); background:var(--accent-soft); margin:18px 0; }
+.journey-overview h3 { margin:.1rem 0; font-size:1.3rem; }
+.journey-overview p { margin:6px 0 0; color:var(--muted); }
+.journey-meter { min-width:184px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.journey-meter strong { font-size:1.6rem; color:var(--text); display:block; line-height:1.15; }
+.journey-meter small { display:block; color:var(--muted); margin:6px 0 8px; font-weight:600; }
+.journey-legend { display:flex; flex-wrap:wrap; gap:9px 20px; margin:15px 0; font-size:.83rem; color:var(--muted); }
+.journey-legend span { display:flex; align-items:center; gap:7px; }
+.legend-dot { width:11px; height:11px; border:2px solid var(--muted); border-radius:50%; flex:none; }
+.legend-done { border-color:var(--lime); background:var(--lime); }
+.legend-next { border-color:var(--accent); background:var(--accent); }
+.journey-map { --road:#728297; --road-edge:#586c84; --road-lane:#e5edf8; background-color:var(--panel2); background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:22px 22px; border:1px solid var(--line); border-radius:20px; padding:24px 20px; }
+[data-theme="dark"] .journey-map { --road:#465c76; --road-edge:#35465d; --road-lane:#d7e4f4; }
+.journey-list { margin:0; padding:0; list-style:none; }
+.journey-terminal { display:flex; align-items:center; justify-content:center; gap:9px; color:var(--cyan); font-weight:800; font-size:.76rem; letter-spacing:.08em; min-height:46px; text-align:center; }
+.terminal-flag { display:grid; place-items:center; width:31px; height:31px; border-radius:50%; background:var(--accent-soft); color:var(--cyan); font-size:1rem; flex:none; }
+.journey-finish { color:var(--lime); }
+.journey-finish .terminal-flag { background:var(--success-soft); color:var(--lime); }
+.journey-stop { display:grid; grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr); align-items:stretch; min-width:0; }
+.journey-track { grid-column:2; grid-row:1; position:relative; min-height:100%; }
+.journey-road { width:100%; height:100%; position:absolute; inset:0; overflow:visible; }
+.road-edge,.road-surface,.road-center { fill:none; vector-effect:non-scaling-stroke; }
+.road-edge { stroke:var(--road-edge); stroke-width:34px; }
+.road-surface { stroke:var(--road); stroke-width:29px; }
+.road-center { stroke:var(--road-lane); stroke-width:2px; stroke-dasharray:7 7; opacity:.85; }
+.journey-marker { position:absolute; top:50%; left:75%; transform:translate(-50%,-50%); display:grid; place-items:center; width:43px; height:43px; background:var(--panel); color:var(--muted); border:3px solid var(--muted); border-radius:50%; font-size:.87rem; font-weight:800; z-index:1; box-shadow:0 0 0 4px var(--panel2); }
+.journey-stop:nth-child(even) .journey-road { transform:scaleX(-1); }
+.journey-stop:nth-child(even) .journey-marker { left:25%; }
+.journey-marker.arrived { background:var(--lime); border-color:var(--lime); color:var(--panel); }
+.journey-marker.current { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 0 0 5px var(--accent-soft),0 0 0 8px var(--panel2); }
+[data-theme="dark"] .journey-marker.current { color:#101827; }
+.journey-stop.stop-complete .road-surface { stroke:var(--lime); }
+.destination-card { grid-column:3; grid-row:1; min-height:0; align-self:center; margin:9px 0; padding:17px 18px; position:relative; gap:6px; border-radius:13px; }
+.journey-stop:nth-child(even) .destination-card { grid-column:1; }
+.destination-card::before { content:""; height:2px; width:17px; background:var(--road-edge); position:absolute; right:100%; top:50%; pointer-events:none; }
+.journey-stop:nth-child(even) .destination-card::before { right:auto; left:100%; }
+.destination-card:hover { transform:translateY(-1px); }
+.stop-next .destination-card { border:2px solid var(--accent); box-shadow:var(--shadow-hover); }
+.stop-complete .destination-card { border-color:var(--lime); }
+.destination-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 9px; }
+.destination-top .pathnum { font-size:.67rem; }
+.destination-status { font-size:.65rem; border-radius:6px; background:var(--panel2); color:var(--muted); font-weight:760; padding:3px 6px; }
+.stop-next .destination-status { background:var(--accent-soft); color:var(--cyan); }
+.stop-complete .destination-status { background:var(--success-soft); color:var(--lime); }
+.destination-card h3 { font-size:1.12rem; margin:0; }
+.destination-card p { font-size:.88rem; line-height:1.45; margin:0; }
+.destination-bottom { display:flex; justify-content:space-between; flex-wrap:wrap; column-gap:8px; color:var(--muted); font-size:.79rem; }
+.destination-bottom strong { color:var(--cyan); }
+.journey-foot { margin-top:13px; font-size:.87rem; }
+.journey-course-progress { background:var(--accent-soft); }
+.lesson-trail { list-style:none; padding:0; margin:18px 0 25px; position:relative; max-width:850px; }
+.lesson-trail li { display:grid; grid-template-columns:44px minmax(0,1fr); gap:15px; align-items:center; position:relative; padding-bottom:12px; }
+.lesson-trail li:not(:last-child)::before { content:""; position:absolute; left:20px; top:50%; height:100%; width:4px; border-radius:5px; background:var(--line); z-index:0; }
+.lesson-trail li.trail-complete::before { background:var(--lime); }
+.trail-pin { width:44px; height:44px; display:grid; place-items:center; position:relative; z-index:1; background:var(--panel); border:2px solid var(--line); border-radius:50%; font-weight:780; color:var(--muted); font-size:.85rem; }
+.trail-complete .trail-pin { color:var(--lime); border-color:var(--lime); background:var(--success-soft); }
+.trail-current .trail-pin { color:var(--cyan); border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft); }
+.checkpoint { display:flex; align-items:center; justify-content:space-between; gap:14px; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:14px 16px; min-width:0; color:var(--text); box-shadow:var(--shadow); }
+.checkpoint:hover { border-color:var(--cyan); text-decoration:none; }
+.checkpoint small { display:block; color:var(--muted); letter-spacing:.08em; font-size:.7rem; font-weight:700; margin-bottom:4px; }
+.checkpoint strong { display:block; }
+.trail-current .checkpoint { border-color:var(--accent); }
+.trail-current .checkpoint small { color:var(--cyan); }
+.trail-complete .checkpoint small { color:var(--lime); }
+.checkpoint-arrow { color:var(--cyan); font-weight:800; }
+.destination-connections { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:20px 0; border-top:1px solid var(--line); padding-top:18px; }
+.destination-connections a { max-width:100%; white-space:normal; }
+.career-travel { list-style:none; padding:0; }
+.career-travel-stop { display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; align-items:start; position:relative; }
+.career-travel-stop:not(:last-child)::before { content:""; background:var(--line); width:4px; position:absolute; top:29px; bottom:-29px; left:20px; border-radius:8px; }
+.career-travel-stop.career-arrived::before { background:var(--lime); }
+.career-travel-pin { position:relative; margin-top:17px; display:grid; place-items:center; width:44px; height:44px; border:2px solid var(--line); background:var(--panel); border-radius:50%; font-size:.84rem; font-weight:780; color:var(--muted); }
+.career-next .career-travel-pin { color:var(--cyan); border-color:var(--accent); background:var(--accent-soft); }
+.career-arrived .career-travel-pin { color:var(--lime); border-color:var(--lime); background:var(--success-soft); }
+.career-travel-stop .career-stage { min-width:0; }
+@media(max-width:800px){
+ .journey-map { padding:14px 11px; }
+ .journey-overview { align-items:stretch; flex-direction:column; gap:12px; padding:17px; }
+ .journey-meter { min-width:0; }
+ .journey-stop { grid-template-columns:50px minmax(0,1fr); gap:8px; }
+ .journey-track { grid-column:1; }
+ .journey-road { left:0; width:50px; }
+ .journey-marker { width:33px; height:33px; border-width:2px; font-size:.7rem; }
+ .road-edge { stroke-width:20px; }
+ .road-surface { stroke-width:16px; }
+ .road-center { stroke-width:1px; stroke-dasharray:5 5; }
+ .destination-card,.journey-stop:nth-child(even) .destination-card { grid-column:2; padding:13px; margin:7px 0; }
+ .destination-card::before,.journey-stop:nth-child(even) .destination-card::before { right:100%; left:auto; width:12px; }
+ .destination-top { gap:4px; }
+ .destination-card h3 { font-size:1.05rem; }
+ .destination-card p { font-size:.83rem; }
+ .journey-terminal { justify-content:flex-start; font-size:.69rem; padding-left:9px; }
+ .lesson-trail li,.career-travel-stop { grid-template-columns:36px minmax(0,1fr); gap:9px; }
+ .trail-pin,.career-travel-pin { width:36px; height:36px; }
+ .lesson-trail li:not(:last-child)::before,.career-travel-stop:not(:last-child)::before { left:16px; }
+ .checkpoint { padding:12px; }
+ .career-travel-stop .career-stage { padding:14px; }
+ .destination-connections { align-items:stretch; }
+ .destination-connections a { flex:1 1 100%; }
+}
+@media(prefers-reduced-motion:reduce){.destination-card { transition:none; }}
+.journey-search { padding:14px 18px; margin:15px 0; }
+.journey-search summary { min-height:26px; display:flex; align-items:center; gap:9px; }
+.journey-search summary::before { content:"⌕"; font-size:1.35rem; color:var(--cyan); }
+.journey-search[open] label { margin-top:10px; }
+@media(max-width:800px){
+ .journey-overview { flex-direction:row; align-items:center; gap:10px; padding:13px; }
+ .journey-overview>div:first-child { min-width:0; flex:1; }
+ .journey-overview h3 { font-size:1.06rem; }
+ .journey-overview p { font-size:.83rem; line-height:1.4; margin-top:4px; }
+ .journey-meter { flex:0 0 115px; padding:10px; }
+ .journey-meter strong { font-size:1.35rem; }
+ .journey-meter small { font-size:.71rem; line-height:1.3; }
+ .journey-legend { font-size:.75rem; gap:6px 12px; margin:10px 0; }
+}
